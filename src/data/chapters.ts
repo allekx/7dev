@@ -21,8 +21,8 @@ export const chapterPages: ChapterPage[] = [
     paragraphs: [],
     photos: [
       mediaPhoto('cap01-principal', {
-        alt: 'Foto principal — capítulo 01',
-        caption: 'Foto principal',
+        alt: 'Amizade — capítulo 01',
+        caption: 'Amizade',
         size: 'hero',
       }),
       mediaPhoto('cap01-secundaria-1', {
