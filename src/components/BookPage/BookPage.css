@@ -1,0 +1,260 @@
+.book-page {
+  position: relative;
+  height: 100%;
+  padding: var(--page-pad-y) var(--page-pad-x) 0.9rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rose-deep) transparent;
+}
+
+.book-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    transparent 8%,
+    transparent 92%,
+    rgba(61, 53, 56, 0.03) 100%
+  );
+  pointer-events: none;
+}
+
+.floral-corner {
+  position: absolute;
+  width: clamp(26px, 7vw, 36px);
+  height: clamp(26px, 7vw, 36px);
+  color: var(--color-gold);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1;
+  animation: floral-in 0.9s ease both;
+}
+
+.floral-corner--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.floral-corner--tr {
+  top: 8px;
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+.floral-corner--bl {
+  bottom: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+
+.floral-corner--br {
+  bottom: 8px;
+  right: 8px;
+  transform: scale(-1, -1);
+}
+
+.book-page__header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.85rem;
+  text-align: center;
+}
+
+.book-page__chapter {
+  margin: 0;
+  font-size: var(--text-chapter);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-wine-soft);
+}
+
+.book-page__heading {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--color-wine);
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.book-page__date {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.book-page__body {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.book-page__paragraph {
+  margin: 0 0 0.85rem;
+  font-size: var(--text-page);
+  line-height: 1.65;
+  color: var(--color-ink);
+  text-align: left;
+  max-width: 38em;
+}
+
+.book-page__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.book-page__signature {
+  margin: 1.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-wine);
+  text-align: right;
+}
+
+.book-page__videos {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.5rem;
+}
+
+.book-page__videos--row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.book-page__pause {
+  height: 24px;
+  margin: 0.75rem auto 0;
+  width: 48px;
+  border-bottom: 1px solid var(--color-gold-muted);
+}
+
+.book-page__restart {
+  display: block;
+  margin: 1rem auto 0.25rem;
+  min-height: var(--tap-min);
+  padding: 0.65rem 1.35rem;
+  border: 1px solid var(--color-gold-muted);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.2)
+  );
+  color: var(--color-wine);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 2px 12px var(--color-paper-shadow);
+}
+
+.book-page--letter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.book-page--letter .book-page__heading {
+  font-size: clamp(1.28rem, 4.8vw, 1.48rem);
+}
+
+.book-page--intimate .book-page__heading {
+  font-size: 1.18rem;
+}
+
+.book-page--intimate .floral-corner {
+  opacity: 0.28;
+}
+
+.book-page--featured .book-page__heading {
+  color: #5c3238;
+}
+
+.book-page--featured .floral-corner {
+  color: var(--color-wine-soft);
+  opacity: 0.35;
+}
+
+.book-page--proposal .book-page__date {
+  color: var(--color-gold);
+  font-style: normal;
+  letter-spacing: 0.1em;
+}
+
+.book-page--collage .book-page__heading {
+  font-size: 1.18rem;
+}
+
+.book-page--calm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.book-page--calm .floral-corner {
+  opacity: 0.22;
+}
+
+.book-page--future .floral-corner {
+  opacity: 0.4;
+}
+
+.book-page--closing .book-page__heading {
+  font-size: 1.22rem;
+}
+
+.book-page--media {
+  padding-top: 0.85rem;
+}
+
+.book-page--media.book-page--collage {
+  padding-bottom: 0.5rem;
+}
+
+.book-page--media .book-page__heading {
+  font-size: 1.05rem;
+}
+
+.book-page--media .book-page__header {
+  margin-bottom: 0.55rem;
+}
+
+@keyframes floral-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+.book-page--intimate .floral-corner,
+.book-page--calm .floral-corner {
+  animation-name: floral-in-soft;
+}
+
+@keyframes floral-in-soft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floral-corner {
+    animation: none;
+  }
+}

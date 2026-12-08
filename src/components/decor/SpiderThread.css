@@ -1,0 +1,8 @@
+.spider-thread {
+  display: block;
+  width: min(100%, 220px);
+  height: 28px;
+  margin: 0.75rem auto 0.15rem;
+  color: var(--color-wine);
+  opacity: 0.28;
+}

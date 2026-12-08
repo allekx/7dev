@@ -1,0 +1,10 @@
+Coloque aqui o arquivo da trilha principal:
+
+  musica-principal.mp3
+
+Opcional (configurados em src/data/audio.ts, desativados por padrão):
+
+  musica-alternativa.mp3
+  momento-especial.mp3
+
+Use apenas músicas que você tenha direito de usar.

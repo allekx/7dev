@@ -1,0 +1,23 @@
+.closing-surprise {
+  margin: 0.85rem 0 0.35rem;
+  color: var(--color-gold);
+}
+
+.closing-surprise__stars {
+  display: block;
+  width: 160px;
+  height: 32px;
+  margin: 0 auto;
+  animation: surprise-in 1.4s ease both;
+}
+
+@keyframes surprise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+}

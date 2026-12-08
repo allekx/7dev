@@ -1,0 +1,163 @@
+/* Capa e livro em telas baixas (landscape em celular) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .cover-scene {
+    align-items: flex-start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-top: max(0.65rem, env(safe-area-inset-top));
+    padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+
+  .cover {
+    gap: 1rem;
+    padding: 0.25rem 0;
+  }
+
+  .cover__book {
+    width: 112px;
+    height: 148px;
+  }
+
+  .cover__title {
+    font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+  }
+
+  .cover__cta {
+    margin-top: 0.15rem;
+    padding: 0.65rem 1.35rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .book-shell {
+    align-items: stretch;
+    padding-top: max(0.35rem, env(safe-area-inset-top));
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  }
+
+  .book-shell__frame {
+    height: calc(100dvh - max(0.7rem, env(safe-area-inset-top)) - max(0.7rem, env(safe-area-inset-bottom)));
+    max-height: none;
+    margin: auto 0;
+  }
+
+  .book-page {
+    padding-top: 0.75rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .floral-corner {
+    width: 28px;
+    height: 28px;
+    opacity: 0.32;
+  }
+
+  .photo-gallery__item--hero .photo-gallery__img,
+  .photo-gallery__item--hero .photo-gallery__reserved {
+    aspect-ratio: 16 / 10;
+    max-height: 28vh;
+  }
+}
+
+/* Telas estreitas */
+@media (max-width: 360px) {
+  .book-nav__chapter {
+    display: none;
+  }
+
+  .book-nav__skip {
+    width: 24px;
+    font-size: 0.82rem;
+  }
+
+  .book-music {
+    grid-template-columns: var(--tap-min) 1fr minmax(64px, 76px);
+    gap: 0.4rem;
+    padding-inline: 0.45rem;
+  }
+}
+
+/* Animações mais leves em celular */
+@media (max-width: 768px), (hover: none) {
+  .book-shell__page--leave-next {
+    animation-name: page-leave-next-lite;
+  }
+
+  .book-shell__page--leave-prev {
+    animation-name: page-leave-prev-lite;
+  }
+
+  .book-shell__page--enter-next {
+    animation-name: page-enter-next-lite;
+  }
+
+  .book-shell__page--enter-prev {
+    animation-name: page-enter-prev-lite;
+  }
+
+  .book-shell__page--enter-chapter {
+    animation-name: page-enter-chapter-lite;
+  }
+
+  .book-shell__page--enter-closing {
+    animation-name: page-enter-closing-lite;
+  }
+}
+
+@keyframes page-leave-next-lite {
+  to {
+    transform: translateX(-14%) scale(0.99);
+    opacity: 0;
+  }
+}
+
+@keyframes page-leave-prev-lite {
+  to {
+    transform: translateX(14%) scale(0.99);
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter-next-lite {
+  from {
+    transform: translateX(10%);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes page-enter-prev-lite {
+  from {
+    transform: translateX(-10%);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes page-enter-chapter-lite {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-enter-closing-lite {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

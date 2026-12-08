@@ -1,0 +1,49 @@
+import type { PhotoItem, PhotoSize, VideoItem } from '../types/book'
+import { mediaFiles, type MediaFileKey } from './media-manifest'
+
+export function mediaPhoto(
+  key: MediaFileKey,
+  options: {
+    alt: string
+    caption?: string
+    size?: PhotoSize
+  },
+): PhotoItem {
+  const entry = mediaFiles[key]
+  if (entry.kind !== 'image') {
+    throw new Error(`${key} não é uma imagem no manifesto`)
+  }
+  return {
+    type: 'photo',
+    slot: key,
+    src: entry.path,
+    alt: options.alt,
+    caption: options.caption,
+    size: options.size,
+  }
+}
+
+export function mediaVideo(
+  key: MediaFileKey,
+  options: {
+    label?: string
+    compact?: boolean
+    posterKey?: MediaFileKey
+  } = {},
+): VideoItem {
+  const entry = mediaFiles[key]
+  if (entry.kind !== 'video') {
+    throw new Error(`${key} não é um vídeo no manifesto`)
+  }
+  return {
+    type: 'video',
+    slot: key,
+    src: entry.path,
+    poster:
+      options.posterKey && mediaFiles[options.posterKey].kind === 'image'
+        ? mediaFiles[options.posterKey].path
+        : undefined,
+    label: options.label,
+    compact: options.compact,
+  }
+}
