@@ -17,10 +17,10 @@ export interface MediaEntry {
 
 export const mediaFiles = {
   /* Capa (reservado — ilustração do livro é CSS; use se quiser foto de fundo no futuro) */
-  'capa-fundo': {
+  'capa-livro': {
     kind: 'image',
-    path: '/images/capa/fundo.jpg',
-    role: 'Imagem opcional da capa (não usada na UI atual)',
+    path: '/images/capa/capa.jpg',
+    role: 'Arte na miniatura do livro (tela de capa)',
     chapter: 0,
   },
 

@@ -1,0 +1,95 @@
+.page-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.page-doodles__img {
+  position: absolute;
+  object-fit: contain;
+  opacity: 0.72;
+  /* Arte com fundo preto nas originais — some no papel creme */
+  mix-blend-mode: screen;
+  filter: saturate(1.05);
+  animation: doodle-in 1s ease both;
+  transform: rotate(var(--doodle-rotate, 0deg));
+}
+
+.page-doodles__img--sm {
+  width: clamp(52px, 14vw, 72px);
+}
+
+.page-doodles__img--md {
+  width: clamp(64px, 17vw, 88px);
+}
+
+.page-doodles__img--lg {
+  width: clamp(78px, 22vw, 108px);
+  opacity: 0.68;
+}
+
+.page-doodles__img--tl {
+  top: clamp(0.35rem, 2vw, 0.65rem);
+  left: clamp(0.1rem, 1.5vw, 0.35rem);
+  transform: rotate(var(--doodle-rotate, -4deg));
+}
+
+.page-doodles__img--tr {
+  top: clamp(0.25rem, 1.5vw, 0.55rem);
+  right: clamp(-0.15rem, 0vw, 0.1rem);
+  transform: rotate(var(--doodle-rotate, 5deg));
+}
+
+.page-doodles__img--bl {
+  bottom: clamp(0.85rem, 4vw, 1.35rem);
+  left: clamp(-0.1rem, 0.5vw, 0.2rem);
+  transform: rotate(var(--doodle-rotate, -6deg));
+}
+
+.page-doodles__img--br {
+  bottom: clamp(0.75rem, 3.5vw, 1.2rem);
+  right: clamp(-0.1rem, 0.5vw, 0.15rem);
+  transform: rotate(var(--doodle-rotate, 4deg));
+}
+
+@keyframes doodle-in {
+  from {
+    opacity: 0;
+    transform: rotate(var(--doodle-rotate, 0deg)) scale(0.92);
+  }
+  to {
+    opacity: var(--doodle-opacity, 0.72);
+    transform: rotate(var(--doodle-rotate, 0deg)) scale(1);
+  }
+}
+
+.book-page--media .page-doodles__img {
+  opacity: 0.58;
+}
+
+.book-page--media .page-doodles__img--lg {
+  opacity: 0.52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-doodles__img {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .page-doodles__img--sm {
+    width: 48px;
+  }
+
+  .page-doodles__img--md {
+    width: 56px;
+  }
+
+  .page-doodles__img--lg {
+    width: 64px;
+    opacity: 0.5;
+  }
+}

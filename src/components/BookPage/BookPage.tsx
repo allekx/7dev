@@ -1,6 +1,7 @@
 import type { ChapterPage } from '../../types/book'
 import { ClosingSurprise } from '../decor/ClosingSurprise'
 import { FloralCorner } from '../decor/FloralCorner'
+import { PageDoodles } from '../decor/PageDoodles'
 import { SpiderThread } from '../decor/SpiderThread'
 import { PhotoGallery } from '../media/PhotoGallery'
 import { VideoSlot } from '../media/VideoSlot'
@@ -27,6 +28,7 @@ export function BookPage({ page, onRestart }: BookPageProps) {
       <FloralCorner corner="tr" />
       <FloralCorner corner="bl" />
       <FloralCorner corner="br" />
+      <PageDoodles page={page} />
 
       <header className="book-page__header">
         <p className="book-page__chapter">
