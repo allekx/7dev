@@ -24,16 +24,25 @@ interface BookAudioContextValue {
 
 const BookAudioContext = createContext<BookAudioContextValue | null>(null)
 
-const VOLUME_STORAGE_KEY = '7dez-book-volume'
+const VOLUME_STORAGE_KEY = '7dez-book-volume-v2'
+const DEFAULT_VOLUME = 0.3
 
 function readStoredVolume() {
   try {
     const raw = localStorage.getItem(VOLUME_STORAGE_KEY)
-    if (raw === null) return 0.72
+    if (raw === null) return DEFAULT_VOLUME
     const value = Number(raw)
-    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.72
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : DEFAULT_VOLUME
   } catch {
-    return 0.72
+    return DEFAULT_VOLUME
+  }
+}
+
+async function tryPlay(audio: HTMLAudioElement) {
+  try {
+    await audio.play()
+  } catch {
+    /* autoplay bloqueado até o usuário interagir */
   }
 }
 
@@ -57,6 +66,7 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       setStatus((prev) =>
         prev === 'playing' ? 'playing' : prev === 'paused' ? 'paused' : 'ready',
       )
+      void tryPlay(audio)
     }
     const onPlaying = () => setStatus('playing')
     const onPause = () =>
@@ -83,6 +93,16 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       audioRef.current = null
     }
   }, [track.src])
+
+  useEffect(() => {
+    const onGesture = () => {
+      const audio = audioRef.current
+      if (!audio) return
+      if (audio.paused) void tryPlay(audio)
+    }
+    window.addEventListener('pointerdown', onGesture, { once: true })
+    return () => window.removeEventListener('pointerdown', onGesture)
+  }, [])
 
   useEffect(() => {
     const audio = audioRef.current

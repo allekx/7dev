@@ -1,10 +1,12 @@
-Coloque aqui o arquivo da trilha principal:
+Trilha principal do livro: BB somos coisa de alma
+
+Coloque o arquivo aqui com este nome:
 
   musica-principal.mp3
 
-Opcional (configurados em src/data/audio.ts, desativados por padrão):
+(Exporte ou renomeie o MP3 da música que você tem direito de usar.)
+
+Opcional — src/data/audio.ts, desativados por padrão:
 
   musica-alternativa.mp3
   momento-especial.mp3
-
-Use apenas músicas que você tenha direito de usar.

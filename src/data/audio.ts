@@ -2,6 +2,8 @@ export interface AudioTrackConfig {
   id: string
   /** Caminho em /public — ex.: /audio/musica-principal.mp3 */
   src: string
+  /** Miniatura no player — ex.: /images/audio/capa-player.jpg */
+  coverArt?: string
   title: string
   subtitle?: string
   /** Quando false, não aparece no player até você ativar */
@@ -19,8 +21,9 @@ export const audioTracks = {
   main: {
     id: 'main',
     src: '/audio/musica-principal.mp3',
-    title: 'Trilha sonora',
-    subtitle: 'Nossa história',
+    coverArt: '/images/audio/capa-player.jpg',
+    title: 'BB',
+    subtitle: 'somos coisa de alma',
     enabled: true,
   },
   alternate: {

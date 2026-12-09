@@ -45,8 +45,6 @@ export function Cover({ onOpen, isExiting }: CoverProps) {
 
         <header className="cover__copy">
           <p className="cover__kicker">Para Anne Gabrielly</p>
-          <h1 className="cover__title">Olha só onde a gente chegou...</h1>
-          <p className="cover__subtitle">Uma história nossa</p>
         </header>
 
         <button

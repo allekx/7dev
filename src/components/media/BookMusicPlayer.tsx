@@ -38,7 +38,18 @@ export function BookMusicPlayer({ variant = 'book' }: BookMusicPlayerProps) {
         aria-pressed={isPlaying}
       >
         <span className="book-music__art" aria-hidden>
-          {isPlaying ? <PlayingGlyph /> : <PausedGlyph />}
+          {track.coverArt ? (
+            <img
+              className="book-music__cover"
+              src={track.coverArt}
+              alt=""
+              draggable={false}
+              decoding="async"
+            />
+          ) : null}
+          <span className="book-music__glyph">
+            {isPlaying ? <PlayingGlyph /> : <PausedGlyph />}
+          </span>
         </span>
       </button>
 

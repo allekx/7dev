@@ -4,7 +4,7 @@
   overflow: hidden;
   background: #f0ebe6;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   padding: max(1.25rem, env(safe-area-inset-top))
     max(1rem, env(safe-area-inset-right))
@@ -54,16 +54,21 @@
   position: relative;
   z-index: 1;
   width: min(100%, 380px);
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(1.1rem, 4vw, 1.75rem);
   text-align: center;
+  padding-top: clamp(1.5rem, 10vh, 4.5rem);
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }
 
 .cover .book-music--cover {
-  margin-top: 0.15rem;
+  margin-top: auto;
   width: 100%;
+  max-width: 380px;
 }
 
 .cover__book {

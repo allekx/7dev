@@ -16,7 +16,6 @@ export const chapterPages: ChapterPage[] = [
     id: 'c1-album',
     chapterIndex: 1,
     chapterTitle: 'Quando éramos só amigos',
-    dateLabel: 'Setembro de 2024',
     layout: 'album',
     paragraphs: [],
     photos: [
@@ -49,7 +48,6 @@ export const chapterPages: ChapterPage[] = [
     id: 'c2-foto',
     chapterIndex: 2,
     chapterTitle: 'Quando comecei a olhar diferente para você',
-    dateLabel: 'Junho e julho de 2025',
     layout: 'intimate',
     paragraphs: [],
     photos: [
@@ -80,7 +78,6 @@ export const chapterPages: ChapterPage[] = [
     id: 'c3-memoria',
     chapterIndex: 3,
     chapterTitle: 'Secretaria morta',
-    dateLabel: '01 de agosto de 2025',
     layout: 'featured',
     showSpiderDetail: true,
     paragraphs: [],
@@ -106,7 +103,6 @@ export const chapterPages: ChapterPage[] = [
     id: 'c4-pedido',
     chapterIndex: 4,
     chapterTitle: 'E então começamos a namorar',
-    dateLabel: '07 de dezembro de 2025',
     layout: 'proposal',
     paragraphs: [],
     photos: [
@@ -131,7 +127,6 @@ export const chapterPages: ChapterPage[] = [
     id: 'c4-video',
     chapterIndex: 4,
     chapterTitle: 'E então começamos a namorar',
-    dateLabel: '07 de dezembro de 2025',
     layout: 'proposal',
     paragraphs: [],
     video: mediaVideo('cap04-video-pedido', {

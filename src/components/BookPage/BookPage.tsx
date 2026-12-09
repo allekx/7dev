@@ -35,7 +35,7 @@ export function BookPage({ page, onRestart }: BookPageProps) {
           Capítulo {padChapter(page.chapterIndex)}
         </p>
         <h2 className="book-page__heading">{page.chapterTitle}</h2>
-        {page.dateLabel ? (
+        {page.dateLabel && page.paragraphs.length > 0 ? (
           <p className="book-page__date">{page.dateLabel}</p>
         ) : null}
         {page.showSpiderDetail && !isMediaPage ? <SpiderThread /> : null}
