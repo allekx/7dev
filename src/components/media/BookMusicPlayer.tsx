@@ -8,7 +8,7 @@ interface BookMusicPlayerProps {
 }
 
 export function BookMusicPlayer({ variant = 'book' }: BookMusicPlayerProps) {
-  const { track, status, volume, isPlaying, canPlay, togglePlay, setVolume } =
+  const { track, status, volume, isPlaying, canPlay, togglePlay, startPlayback, setVolume } =
     useBookAudio()
 
   const disabled = status === 'unavailable' || status === 'loading'
@@ -32,7 +32,7 @@ export function BookMusicPlayer({ variant = 'book' }: BookMusicPlayerProps) {
       <button
         type="button"
         className={`book-music__play${isPlaying ? ' book-music__play--active' : ''}`}
-        onClick={togglePlay}
+        onClick={() => (isPlaying ? togglePlay() : startPlayback())}
         disabled={disabled}
         aria-label={isPlaying ? 'Pausar trilha' : 'Tocar trilha'}
         aria-pressed={isPlaying}

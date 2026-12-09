@@ -19,6 +19,8 @@ interface BookAudioContextValue {
   isPlaying: boolean
   canPlay: boolean
   togglePlay: () => void
+  /** Chame no clique/toque do usuário (ex.: abrir livro) — necessário no celular */
+  startPlayback: () => void
   setVolume: (value: number) => void
 }
 
@@ -38,26 +40,38 @@ function readStoredVolume() {
   }
 }
 
-async function tryPlay(audio: HTMLAudioElement) {
-  try {
-    await audio.play()
-  } catch {
-    /* autoplay bloqueado até o usuário interagir */
-  }
-}
-
 export function BookAudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const pendingPlayRef = useRef(true)
+  const statusRef = useRef<PlaybackStatus>('loading')
   const track = bookSoundtrackTrack
   const [status, setStatus] = useState<PlaybackStatus>('loading')
   const [volume, setVolumeState] = useState(readStoredVolume)
 
+  statusRef.current = status
+
   const isPlaying = status === 'playing'
   const canPlay = status === 'ready' || status === 'playing' || status === 'paused'
 
+  const attemptPlay = useCallback(async () => {
+    const audio = audioRef.current
+    if (!audio || statusRef.current === 'unavailable') return
+    try {
+      await audio.play()
+      pendingPlayRef.current = false
+    } catch {
+      /* aguarda gesto ou novo canplay */
+    }
+  }, [])
+
+  const startPlayback = useCallback(() => {
+    pendingPlayRef.current = true
+    void attemptPlay()
+  }, [attemptPlay])
+
   useEffect(() => {
     const audio = new Audio()
-    audio.preload = 'metadata'
+    audio.preload = 'auto'
     audio.loop = true
     audio.volume = volume
     audioRef.current = audio
@@ -66,9 +80,12 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       setStatus((prev) =>
         prev === 'playing' ? 'playing' : prev === 'paused' ? 'paused' : 'ready',
       )
-      void tryPlay(audio)
+      if (pendingPlayRef.current) void attemptPlay()
     }
-    const onPlaying = () => setStatus('playing')
+    const onPlaying = () => {
+      pendingPlayRef.current = false
+      setStatus('playing')
+    }
     const onPause = () =>
       setStatus((prev) => (prev === 'unavailable' ? prev : 'paused'))
     const onError = () => setStatus('unavailable')
@@ -92,17 +109,21 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       audio.removeEventListener('ended', onEnded)
       audioRef.current = null
     }
-  }, [track.src])
+  }, [track.src, attemptPlay])
 
   useEffect(() => {
     const onGesture = () => {
-      const audio = audioRef.current
-      if (!audio) return
-      if (audio.paused) void tryPlay(audio)
+      if (statusRef.current === 'unavailable') return
+      pendingPlayRef.current = true
+      void attemptPlay()
     }
-    window.addEventListener('pointerdown', onGesture, { once: true })
-    return () => window.removeEventListener('pointerdown', onGesture)
-  }, [])
+    window.addEventListener('touchstart', onGesture, { passive: true })
+    window.addEventListener('pointerdown', onGesture, { passive: true })
+    return () => {
+      window.removeEventListener('touchstart', onGesture)
+      window.removeEventListener('pointerdown', onGesture)
+    }
+  }, [attemptPlay])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -117,15 +138,19 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
 
   const togglePlay = useCallback(async () => {
     const audio = audioRef.current
-    if (!audio || status === 'unavailable' || status === 'loading') return
+    if (!audio || status === 'unavailable') return
 
     if (audio.paused) {
+      pendingPlayRef.current = true
+      if (status === 'loading') return
       try {
         await audio.play()
+        pendingPlayRef.current = false
       } catch {
         setStatus('paused')
       }
     } else {
+      pendingPlayRef.current = false
       audio.pause()
     }
   }, [status])
@@ -142,9 +167,10 @@ export function BookAudioProvider({ children }: { children: ReactNode }) {
       isPlaying,
       canPlay,
       togglePlay,
+      startPlayback,
       setVolume,
     }),
-    [track, status, volume, isPlaying, canPlay, togglePlay, setVolume],
+    [track, status, volume, isPlaying, canPlay, togglePlay, startPlayback, setVolume],
   )
 
   return (

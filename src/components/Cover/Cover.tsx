@@ -1,3 +1,4 @@
+import { useBookAudio } from '../../context/BookAudioContext'
 import { BookMusicPlayer } from '../media/BookMusicPlayer'
 import './Cover.css'
 
@@ -9,6 +10,13 @@ interface CoverProps {
 }
 
 export function Cover({ onOpen, isExiting }: CoverProps) {
+  const { startPlayback } = useBookAudio()
+
+  const handleOpen = () => {
+    startPlayback()
+    onOpen()
+  }
+
   return (
     <div
       className={`cover-scene${isExiting ? ' cover-scene--exiting' : ''}`}
@@ -50,7 +58,7 @@ export function Cover({ onOpen, isExiting }: CoverProps) {
         <button
           type="button"
           className="cover__cta"
-          onClick={onOpen}
+          onClick={handleOpen}
           disabled={isExiting}
         >
           Abrir nossa história
