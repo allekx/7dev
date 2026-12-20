@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
   type SyntheticEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
@@ -174,6 +175,45 @@ export function PhotoGallery({
 
   if (!photos.length) return null
 
+  const renderCornerOverlay = (photo: PhotoItem, index: number) => {
+    const overlay = photo.overlay
+    if (!overlay?.src) return null
+    const corner = overlay.corner ?? 'right'
+    const baseTilt = corner === 'left' ? -8 : 7
+    const stickerTilt = baseTilt + (index % 2 === 0 ? 2 : -2)
+    return (
+      <div
+        className={`photo-gallery__sticker photo-gallery__sticker--${corner}`}
+        style={{ '--sticker-tilt': `${stickerTilt}deg` } as CSSProperties}
+        aria-hidden
+      >
+        <span className="photo-gallery__sticker-tape" />
+        <img
+          className="photo-gallery__overlay"
+          src={overlay.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </div>
+    )
+  }
+
+  const wrapPhotoSurface = (
+    photo: PhotoItem,
+    surface: ReactNode,
+    photoIndex: number,
+  ) => {
+    if (!photo.overlay?.src) return surface
+    return (
+      <div className="photo-gallery__picture">
+        {surface}
+        {renderCornerOverlay(photo, photoIndex)}
+      </div>
+    )
+  }
+
   const openLightbox = (photo: PhotoItem, id: string) => {
     if (!lightboxEnabled || !photo.src || failed[id]) return
     setLightboxPhoto(photo)
@@ -222,13 +262,28 @@ export function PhotoGallery({
               }
             >
               {showImage ? (
-                lightboxEnabled ? (
-                  <button
-                    type="button"
-                    className="photo-gallery__open"
-                    onClick={() => openLightbox(photo, id)}
-                    aria-label={`Ver ${photo.alt} em tela cheia`}
-                  >
+                wrapPhotoSurface(
+                  photo,
+                  lightboxEnabled ? (
+                    <button
+                      type="button"
+                      className="photo-gallery__open"
+                      onClick={() => openLightbox(photo, id)}
+                      aria-label={`Ver ${photo.alt} em tela cheia`}
+                    >
+                      <img
+                        className="photo-gallery__img"
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        sizes="(max-width: 460px) 90vw, 420px"
+                        onLoad={(event) => onCollageImageLoad(id, event)}
+                        onError={() => onFail(id)}
+                      />
+                    </button>
+                  ) : (
                     <img
                       className="photo-gallery__img"
                       src={photo.src}
@@ -240,19 +295,8 @@ export function PhotoGallery({
                       onLoad={(event) => onCollageImageLoad(id, event)}
                       onError={() => onFail(id)}
                     />
-                  </button>
-                ) : (
-                  <img
-                    className="photo-gallery__img"
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    sizes="(max-width: 460px) 90vw, 420px"
-                    onLoad={(event) => onCollageImageLoad(id, event)}
-                    onError={() => onFail(id)}
-                  />
+                  ),
+                  index,
                 )
               ) : (
                 <div

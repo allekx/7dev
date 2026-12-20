@@ -4,7 +4,7 @@ import type { MediaFileKey } from './media-manifest'
 
 const cap05CollageSizes: PhotoSize[] = ['polaroid', 'small', 'small', 'polaroid']
 
-const cap05AlbumPhotos = Array.from({ length: 45 }, (_, index) => {
+const cap05AlbumPhotos = Array.from({ length: 131 }, (_, index) => {
   const num = index + 1
   const padded = String(num).padStart(2, '0')
   const key = `cap05-galeria-${padded}` as MediaFileKey
@@ -219,10 +219,41 @@ export const chapterPages: ChapterPage[] = [
     layout: 'calm',
     paragraphs: [],
     photos: [
-      mediaPhoto('cap06-nossa-foto', {
-        alt: 'Uma fotografia nossa — capítulo 06',
-        caption: 'Uma fotografia nossa',
+      mediaPhoto('cap06-foto-01', {
+        alt: 'Lembrança 1 — capítulo 06',
         size: 'hero',
+        overlayKey: 'cap06-saudades-01',
+        overlayCorner: 'right',
+      }),
+      mediaPhoto('cap06-foto-02', {
+        alt: 'Lembrança 2 — capítulo 06',
+        size: 'small',
+        overlayKey: 'cap06-saudades-02',
+        overlayCorner: 'left',
+      }),
+      mediaPhoto('cap06-foto-03', {
+        alt: 'Lembrança 3 — capítulo 06',
+        size: 'small',
+        overlayKey: 'cap06-saudades-03',
+        overlayCorner: 'right',
+      }),
+      mediaPhoto('cap06-foto-04', {
+        alt: 'Lembrança 4 — capítulo 06',
+        size: 'small',
+        overlayKey: 'cap06-saudades-04',
+        overlayCorner: 'left',
+      }),
+      mediaPhoto('cap06-foto-05', {
+        alt: 'Lembrança 5 — capítulo 06',
+        size: 'small',
+        overlayKey: 'cap06-saudades-05',
+        overlayCorner: 'right',
+      }),
+      mediaPhoto('cap06-foto-06', {
+        alt: 'Lembrança 6 — capítulo 06',
+        size: 'wide',
+        overlayKey: 'cap06-saudades-03',
+        overlayCorner: 'left',
       }),
     ],
   },
@@ -233,30 +264,6 @@ export const chapterPages: ChapterPage[] = [
     layout: 'future',
     paragraphs: [
       'Quero nossa casa, nossos planos, nossas viagens, nossas conquistas e nossa família. Quero ver você realizando seus sonhos e estar ali para comemorar cada um deles. Também quero continuar melhorando, aprendendo e construindo uma vida ao seu lado. Não preciso que tudo seja perfeito. Só quero que a gente continue escolhendo construir tudo isso juntos.',
-    ],
-  },
-  {
-    id: 'c7-planos',
-    chapterIndex: 7,
-    chapterTitle: 'Ainda quero muita coisa contigo',
-    layout: 'future',
-    paragraphs: [],
-    photos: [
-      mediaPhoto('cap07-planos', {
-        alt: 'Planos — capítulo 07',
-        caption: 'Planos',
-        size: 'hero',
-      }),
-      mediaPhoto('cap07-viagens', {
-        alt: 'Viagens — capítulo 07',
-        caption: 'Viagens',
-        size: 'small',
-      }),
-      mediaPhoto('cap07-casa', {
-        alt: 'Casa — capítulo 07',
-        caption: 'Casa',
-        size: 'small',
-      }),
     ],
   },
   {
@@ -277,8 +284,8 @@ export const chapterPages: ChapterPage[] = [
     paragraphs: [],
     photos: [
       mediaPhoto('cap08-principal', {
-        alt: 'Fotografia principal — capítulo 08',
-        caption: 'Fotografia principal',
+        alt: 'Mãos dadas — capítulo 08',
+        caption: 'Nunca vou soltar sua mão',
         size: 'hero',
       }),
     ],

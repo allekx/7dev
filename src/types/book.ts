@@ -12,6 +12,13 @@ export type PageLayout =
 
 export type PhotoSize = 'hero' | 'small' | 'polaroid' | 'wide'
 
+export interface PhotoOverlay {
+  slot?: string
+  src?: string
+  alt: string
+  corner?: 'left' | 'right'
+}
+
 export interface PhotoItem {
   type: 'photo'
   /** Chave em src/data/media-manifest.ts */
@@ -21,6 +28,8 @@ export interface PhotoItem {
   alt: string
   caption?: string
   size?: PhotoSize
+  /** Sticker sobre a foto (ex.: cap. 06 — saudades) */
+  overlay?: PhotoOverlay
 }
 
 export interface VideoItem {

@@ -166,9 +166,6 @@ export function BookShell({
           <BookNavigation
             pageIndex={pageIndex}
             totalPages={totalPages}
-            chapterTitle={current.chapterTitle}
-            chapterIndex={current.chapterIndex}
-            chapters={chapters}
             canGoBack={canGoBack}
             canGoForward={canGoForward}
             canPrevChapter={Boolean(prevChapter)}
@@ -177,8 +174,6 @@ export function BookShell({
             onForward={goForward}
             onPrevChapter={goPrevChapter}
             onNextChapter={goNextChapter}
-            onCover={onCover}
-            onJumpToPage={goTo}
           />
 
           <BookMusicPlayer />

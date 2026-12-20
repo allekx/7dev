@@ -1,8 +1,15 @@
 import type { ChapterPage } from '../../types/book'
 import { cap05CollageLoveNotes } from '../../data/cap05-collage-notes'
 import { ClosingSurprise } from '../decor/ClosingSurprise'
+import { LoveTimeCounters } from '../decor/LoveTimeCounters'
 import { FloralCorner } from '../decor/FloralCorner'
 import { PageDoodles } from '../decor/PageDoodles'
+import { PixelCouple } from '../decor/PixelCouple'
+import { PixelHeart } from '../decor/PixelHeart'
+import { PixelHome } from '../decor/PixelHome'
+import { PixelRings } from '../decor/PixelRings'
+import { PixelTulip } from '../decor/PixelTulip'
+import { PageSwipeHint } from '../decor/PageSwipeHint'
 import { SpiderThread } from '../decor/SpiderThread'
 import { PhotoCarousel } from '../media/PhotoCarousel'
 import { PhotoGallery } from '../media/PhotoGallery'
@@ -22,9 +29,26 @@ export function BookPage({ page, onRestart }: BookPageProps) {
   const videos = page.videos ?? (page.video ? [page.video] : [])
   const isMediaPage = page.paragraphs.length === 0
 
+  const fitScreen =
+    (page.id === 'c2-texto' ||
+      page.id === 'c3-texto' ||
+      page.id === 'c4-texto' ||
+      page.id === 'c5-colagem' ||
+      page.id === 'c7-texto' ||
+      page.id === 'c8-texto') &&
+    page.paragraphs.length > 0
+
   return (
     <article
-      className={`book-page book-page--${page.layout}${isMediaPage ? ' book-page--media' : ''}`}
+      className={[
+        'book-page',
+        `book-page--${page.layout}`,
+        isMediaPage ? 'book-page--media' : '',
+        fitScreen ? 'book-page--fit-screen' : '',
+        page.id === 'c8-final' ? 'book-page--final' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       <FloralCorner corner="tl" />
       <FloralCorner corner="tr" />
@@ -53,6 +77,13 @@ export function BookPage({ page, onRestart }: BookPageProps) {
           {page.signature ? (
             <p className="book-page__signature">{page.signature}</p>
           ) : null}
+          {page.id === 'c1-texto' ? <PageSwipeHint /> : null}
+          {page.id === 'c2-texto' ? <PixelTulip /> : null}
+          {page.id === 'c3-texto' ? <PixelHeart /> : null}
+          {page.id === 'c4-texto' ? <PixelRings /> : null}
+          {page.id === 'c5-colagem' ? <PixelCouple /> : null}
+          {page.id === 'c7-texto' ? <PixelHome /> : null}
+          {page.id === 'c8-texto' ? <PixelHeart pulse /> : null}
         </div>
       ) : null}
 
@@ -79,7 +110,11 @@ export function BookPage({ page, onRestart }: BookPageProps) {
         </div>
       ) : null}
 
-      {page.layout === 'calm' && !page.paragraphs.length ? (
+      {page.id === 'c8-final' ? <LoveTimeCounters /> : null}
+
+      {page.layout === 'calm' &&
+      !page.paragraphs.length &&
+      !page.photos?.length ? (
         <div className="book-page__pause" aria-hidden />
       ) : null}
 

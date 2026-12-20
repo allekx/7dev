@@ -1,0 +1,83 @@
+.love-counters {
+  position: relative;
+  z-index: 2;
+  margin: 0.55rem 0 0.35rem;
+  padding: 0.65rem 0.5rem 0.5rem;
+  border-top: 1px solid rgba(138, 47, 72, 0.12);
+}
+
+.love-counters__block + .love-counters__block {
+  margin-top: 0.7rem;
+}
+
+.love-counters__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-wine);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.love-counters__since {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.68rem;
+  color: var(--color-ink-muted, #7a6a70);
+  text-align: center;
+  font-style: italic;
+}
+
+.love-counters__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.love-counters__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.45rem;
+  padding: 0.2rem 0.15rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 0 rgba(138, 47, 72, 0.06);
+}
+
+.love-counters__num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.15;
+  font-weight: 500;
+  color: var(--color-wine);
+  font-variant-numeric: tabular-nums;
+}
+
+.love-counters__unit {
+  font-size: 0.58rem;
+  line-height: 1.2;
+  color: var(--color-ink-muted, #7a6a70);
+  letter-spacing: 0.03em;
+}
+
+.love-counters__counting {
+  margin: 0.4rem 0 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--color-wine);
+  opacity: 0.85;
+}
+
+.love-counters__divider {
+  height: 1px;
+  margin: 0.65rem 12% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 160, 106, 0.45),
+    transparent
+  );
+}

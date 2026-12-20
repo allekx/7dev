@@ -22,25 +22,21 @@ export const doodleAssets = {
 const byPageId: Record<string, PageDoodle[]> = {
   'c1-texto': [{ src: doodleAssets.couple, corner: 'bl', size: 'sm', rotate: -6 }],
   'c1-album': [{ src: doodleAssets.tulips, corner: 'tr', size: 'md', rotate: 4 }],
-  'c2-texto': [{ src: doodleAssets.kissPose, corner: 'tr', size: 'sm', rotate: 8 }],
   'c2-foto': [{ src: doodleAssets.couple, corner: 'bl', size: 'md', rotate: -4 }],
   'c3-texto': [
-    { src: doodleAssets.kissScene, corner: 'tr', size: 'lg', rotate: 3 },
-    { src: doodleAssets.kissPose, corner: 'bl', size: 'sm', rotate: -10 },
+    { src: doodleAssets.kissScene, corner: 'tr', size: 'sm', rotate: 3 },
   ],
   'c3-memoria': [{ src: doodleAssets.tulips, corner: 'br', size: 'md', rotate: -5 }],
   'c4-texto': [{ src: doodleAssets.tulips, corner: 'tr', size: 'sm', rotate: 5 }],
   'c4-pedido': [{ src: doodleAssets.couple, corner: 'bl', size: 'md', rotate: -7 }],
   'c4-video': [{ src: doodleAssets.kissPose, corner: 'tl', size: 'sm', rotate: -8 }],
-  'c5-colagem': [{ src: doodleAssets.couple, corner: 'tr', size: 'sm', rotate: 6 }],
+  'c5-colagem': [{ src: doodleAssets.tulips, corner: 'tr', size: 'sm', rotate: 6 }],
   'c5-album': [{ src: doodleAssets.tulips, corner: 'bl', size: 'md', rotate: -3 }],
   'c5-videos': [{ src: doodleAssets.kissScene, corner: 'br', size: 'sm', rotate: 4 }],
   'c6-texto': [{ src: doodleAssets.kissPose, corner: 'bl', size: 'sm', rotate: -6 }],
-  'c6-foto': [{ src: doodleAssets.couple, corner: 'tr', size: 'md', rotate: 5 }],
+  'c6-foto': [],
   'c7-texto': [{ src: doodleAssets.tulips, corner: 'tr', size: 'sm', rotate: 4 }],
-  'c7-planos': [{ src: doodleAssets.couple, corner: 'bl', size: 'md', rotate: -5 }],
   'c8-texto': [
-    { src: doodleAssets.kissScene, corner: 'tr', size: 'lg', rotate: 2 },
     { src: doodleAssets.tulips, corner: 'bl', size: 'sm', rotate: -8 },
   ],
   'c8-final': [

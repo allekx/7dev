@@ -1,0 +1,86 @@
+.pixel-heart {
+  width: min(100%, 300px);
+  margin: 1.5rem auto 0.75rem;
+  padding: 0;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.pixel-heart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pixel-heart__grid-dot {
+  opacity: 0.85;
+}
+
+.pixel-heart__bead {
+  opacity: 0;
+  transform-origin: center;
+  animation: pixel-heart-bead-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.pixel-heart__bead--instant {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes pixel-heart-bead-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .pixel-heart {
+    width: min(100%, 340px);
+    margin-top: 2rem;
+  }
+}
+
+.pixel-heart--pulse .pixel-heart__svg {
+  transform-origin: 50% 48%;
+  animation: pixel-heart-pulse 1.15s ease-in-out 3.4s infinite;
+}
+
+@keyframes pixel-heart-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.1);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.16);
+  }
+  52% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-heart__bead {
+    opacity: 1;
+    animation: none;
+  }
+
+  .pixel-heart--pulse .pixel-heart__svg {
+    animation: none;
+  }
+}

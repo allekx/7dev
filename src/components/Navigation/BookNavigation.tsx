@@ -1,17 +1,8 @@
 import './BookNavigation.css'
 
-interface ChapterTick {
-  index: number
-  title: string
-  startPage: number
-}
-
 interface BookNavigationProps {
   pageIndex: number
   totalPages: number
-  chapterTitle: string
-  chapterIndex: number
-  chapters: ChapterTick[]
   canGoBack: boolean
   canGoForward: boolean
   canPrevChapter: boolean
@@ -20,16 +11,11 @@ interface BookNavigationProps {
   onForward: () => void
   onPrevChapter: () => void
   onNextChapter: () => void
-  onCover: () => void
-  onJumpToPage: (page: number) => void
 }
 
 export function BookNavigation({
   pageIndex,
   totalPages,
-  chapterTitle,
-  chapterIndex,
-  chapters,
   canGoBack,
   canGoForward,
   canPrevChapter,
@@ -38,14 +24,12 @@ export function BookNavigation({
   onForward,
   onPrevChapter,
   onNextChapter,
-  onCover,
-  onJumpToPage,
 }: BookNavigationProps) {
   const progress = ((pageIndex + 1) / totalPages) * 100
 
   return (
     <footer className="book-nav">
-      <div className="book-nav__turn">
+      <div className="book-nav__turn book-nav__turn--start">
         <button
           type="button"
           className="book-nav__skip"
@@ -66,45 +50,25 @@ export function BookNavigation({
         </button>
       </div>
 
-      <div className="book-nav__progress">
-        <span className="book-nav__chapter">{chapterTitle}</span>
-        <div
-          className="book-nav__track"
-          role="progressbar"
-          aria-valuenow={pageIndex + 1}
-          aria-valuemin={1}
-          aria-valuemax={totalPages}
-          aria-label="Progresso do livro"
-        >
+      <div
+        className="book-nav__center"
+        role="progressbar"
+        aria-valuenow={pageIndex + 1}
+        aria-valuemin={1}
+        aria-valuemax={totalPages}
+        aria-label={`Página ${pageIndex + 1} de ${totalPages}`}
+      >
+        <div className="book-nav__track">
           <span className="book-nav__fill" style={{ width: `${progress}%` }} />
         </div>
-        <div className="book-nav__chapters" aria-label="Capítulos">
-          {chapters.map((chapter) => (
-            <button
-              key={chapter.index}
-              type="button"
-              className={`book-nav__tick${chapter.index === chapterIndex ? ' book-nav__tick--active' : ''}`}
-              aria-label={`Capítulo ${chapter.index}: ${chapter.title}`}
-              aria-current={chapter.index === chapterIndex ? 'true' : undefined}
-              title={chapter.title}
-              onClick={() => onJumpToPage(chapter.startPage)}
-            />
-          ))}
-        </div>
-        <div className="book-nav__meta">
-          <button type="button" className="book-nav__cover" onClick={onCover}>
-            Capa
-          </button>
-          <span className="sr-only">
-            Página {pageIndex + 1} de {totalPages}
-          </span>
-          <span className="book-nav__count" aria-hidden>
-            {String(chapterIndex).padStart(2, '0')} · {pageIndex + 1}/{totalPages}
-          </span>
-        </div>
+        <span className="book-nav__page" aria-hidden>
+          {pageIndex + 1}
+          <span className="book-nav__page-sep">/</span>
+          {totalPages}
+        </span>
       </div>
 
-      <div className="book-nav__turn">
+      <div className="book-nav__turn book-nav__turn--end">
         <button
           type="button"
           className="book-nav__arrow"

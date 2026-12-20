@@ -7,12 +7,30 @@ export function mediaPhoto(
     alt: string
     caption?: string
     size?: PhotoSize
+    overlayKey?: MediaFileKey
+    overlayCorner?: 'left' | 'right'
+    overlayAlt?: string
   },
 ): PhotoItem {
   const entry = mediaFiles[key]
   if (entry.kind !== 'image') {
     throw new Error(`${key} não é uma imagem no manifesto`)
   }
+
+  let overlay: PhotoItem['overlay']
+  if (options.overlayKey) {
+    const overlayEntry = mediaFiles[options.overlayKey]
+    if (overlayEntry.kind !== 'image') {
+      throw new Error(`${options.overlayKey} não é uma imagem no manifesto`)
+    }
+    overlay = {
+      slot: options.overlayKey,
+      src: overlayEntry.path,
+      alt: options.overlayAlt ?? 'Saudades',
+      corner: options.overlayCorner ?? 'right',
+    }
+  }
+
   return {
     type: 'photo',
     slot: key,
@@ -20,6 +38,7 @@ export function mediaPhoto(
     alt: options.alt,
     caption: options.caption,
     size: options.size,
+    overlay,
   }
 }
 

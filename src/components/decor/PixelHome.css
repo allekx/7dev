@@ -1,0 +1,58 @@
+.pixel-home {
+  width: min(100%, 300px);
+  margin: 1.5rem auto 0.75rem;
+  padding: 0;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.pixel-home__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pixel-home__grid-dot {
+  opacity: 0.85;
+}
+
+.pixel-home__bead {
+  opacity: 0;
+  transform-origin: center;
+  animation: pixel-home-bead-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.pixel-home__bead--instant {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes pixel-home-bead-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .pixel-home {
+    width: min(100%, 340px);
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-home__bead {
+    opacity: 1;
+    animation: none;
+  }
+}

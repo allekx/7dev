@@ -247,7 +247,20 @@
 }
 
 .book-shell--calm .book-shell__frame {
-  background: linear-gradient(165deg, #f7f4f1 0%, #eee8e2 100%);
+  background: linear-gradient(
+    165deg,
+    #ece8e6 0%,
+    #e4ddd8 48%,
+    #d8d2ce 100%
+  );
+}
+
+.book-shell--calm .book-shell__binding {
+  background: linear-gradient(
+    90deg,
+    rgba(70, 62, 68, 0.14),
+    transparent
+  );
 }
 
 .book-shell--future .book-shell__frame {

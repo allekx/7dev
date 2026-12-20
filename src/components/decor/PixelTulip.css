@@ -1,0 +1,73 @@
+.pixel-tulip {
+  width: min(100%, 300px);
+  margin: 1.5rem auto 0.75rem;
+  padding: 0;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.pixel-tulip__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pixel-tulip__grid-dot {
+  opacity: 0.85;
+}
+
+.pixel-tulip__bead {
+  opacity: 0;
+  transform-origin: center;
+  animation: pixel-tulip-bead-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.pixel-tulip__bead--instant {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes pixel-tulip-bead-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pixel-tulip__bee {
+  animation: pixel-tulip-bee-hover 2.4s ease-in-out 3.6s infinite;
+}
+
+@keyframes pixel-tulip-bee-hover {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-1.5px, -2px);
+  }
+}
+
+@media (min-width: 768px) {
+  .pixel-tulip {
+    width: min(100%, 340px);
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-tulip__bead,
+  .pixel-tulip__bee {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -1,6 +1,21 @@
+import { useEffect, useState } from 'react'
 import { useBookAudio } from '../../context/BookAudioContext'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { BookMusicPlayer } from '../media/BookMusicPlayer'
 import './Cover.css'
+
+const HINT_DELAY_MS = 2000
+
+function CoverTapHint({ reducedMotion }: { reducedMotion: boolean }) {
+  return (
+    <span
+      className={`cover__tap-hint${reducedMotion ? ' cover__tap-hint--still' : ''}`}
+      aria-hidden
+    >
+      👆
+    </span>
+  )
+}
 
 const coverArtSrc = '/images/capa/capa.jpg'
 
@@ -11,8 +26,20 @@ interface CoverProps {
 
 export function Cover({ onOpen, isExiting }: CoverProps) {
   const { startPlayback } = useBookAudio()
+  const reducedMotion = usePrefersReducedMotion()
+  const [showTapHint, setShowTapHint] = useState(false)
+
+  useEffect(() => {
+    if (isExiting) {
+      setShowTapHint(false)
+      return
+    }
+    const timer = window.setTimeout(() => setShowTapHint(true), HINT_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [isExiting])
 
   const handleOpen = () => {
+    setShowTapHint(false)
     startPlayback()
     onOpen()
   }
@@ -55,14 +82,24 @@ export function Cover({ onOpen, isExiting }: CoverProps) {
           <p className="cover__kicker">Para Anne Gabrielly</p>
         </header>
 
-        <button
-          type="button"
-          className="cover__cta"
-          onClick={handleOpen}
-          disabled={isExiting}
-        >
-          Abrir nossa história
-        </button>
+        <div className="cover__cta-wrap">
+          <button
+            type="button"
+            className="cover__cta"
+            onClick={handleOpen}
+            disabled={isExiting}
+          >
+            Abrir nossa história
+          </button>
+          {showTapHint && !isExiting ? (
+            <>
+              <CoverTapHint reducedMotion={reducedMotion} />
+              <span className="sr-only" aria-live="polite">
+                Toque em Abrir nossa história para começar
+              </span>
+            </>
+          ) : null}
+        </div>
 
         <BookMusicPlayer variant="cover" />
       </main>
