@@ -14,24 +14,34 @@ interface UsePageTurnOptions {
   canNext: boolean
   canPrev: boolean
   enabled?: boolean
+  /** Atualização do arraste — use transform direto no DOM (evita re-render por frame). */
+  onDrag?: (offsetX: number) => void
 }
 
 export function usePageTurn(
   ref: RefObject<HTMLElement | null>,
-  { onNext, onPrev, canNext, canPrev, enabled = true }: UsePageTurnOptions,
+  {
+    onNext,
+    onPrev,
+    canNext,
+    canPrev,
+    enabled = true,
+    onDrag,
+  }: UsePageTurnOptions,
 ) {
-  const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
 
   const onNextRef = useRef(onNext)
   const onPrevRef = useRef(onPrev)
   const canNextRef = useRef(canNext)
   const canPrevRef = useRef(canPrev)
+  const onDragRef = useRef(onDrag)
 
   onNextRef.current = onNext
   onPrevRef.current = onPrev
   canNextRef.current = canNext
   canPrevRef.current = canPrev
+  onDragRef.current = onDrag
 
   useEffect(() => {
     const el = ref.current
@@ -43,14 +53,31 @@ export function usePageTurn(
     let fromMedia = false
     let axis: 'undecided' | 'x' | 'y' = 'undecided'
     let pointerId: number | null = null
+    let rafId = 0
+    let pendingX = 0
+
+    const flushDrag = () => {
+      rafId = 0
+      onDragRef.current?.(pendingX)
+    }
+
+    const scheduleDrag = (x: number) => {
+      pendingX = x
+      if (!rafId) rafId = window.requestAnimationFrame(flushDrag)
+    }
 
     const reset = () => {
       tracking = false
       axis = 'undecided'
       fromMedia = false
       pointerId = null
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+      pendingX = 0
+      onDragRef.current?.(0)
       setDragging(false)
-      setDragX(0)
       el.classList.remove('book-shell__viewport--lock')
     }
 
@@ -86,6 +113,7 @@ export function usePageTurn(
           return
         }
         el.classList.add('book-shell__viewport--lock')
+        setDragging(true)
         try {
           el.setPointerCapture(event.pointerId)
         } catch {
@@ -100,8 +128,7 @@ export function usePageTurn(
       if (dx < 0 && !canNextRef.current) x = dx * 0.18
       if (dx > 0 && !canPrevRef.current) x = dx * 0.18
 
-      setDragging(true)
-      setDragX(x)
+      scheduleDrag(x)
     }
 
     const onPointerUp = (event: PointerEvent) => {
@@ -131,8 +158,9 @@ export function usePageTurn(
       el.removeEventListener('pointermove', onPointerMove)
       el.removeEventListener('pointerup', onPointerUp)
       el.removeEventListener('pointercancel', reset)
+      if (rafId) window.cancelAnimationFrame(rafId)
     }
   }, [enabled, ref])
 
-  return { dragX, dragging }
+  return { dragging }
 }

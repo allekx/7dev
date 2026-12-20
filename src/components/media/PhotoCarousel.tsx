@@ -57,15 +57,27 @@ export function PhotoCarousel({ photos }: PhotoCarouselProps) {
 
         <div key={`frame-${animTick}`} className="photo-carousel__frame">
           {showImage ? (
-            <img
-              className="photo-carousel__img"
-              src={photo.src}
-              alt={photo.alt}
-              loading="eager"
-              decoding="async"
-              draggable={false}
-              onError={() => onFail(id)}
-            />
+            <>
+              <img
+                className="photo-carousel__img photo-carousel__img--backdrop"
+                src={photo.src}
+                alt=""
+                aria-hidden
+                loading="eager"
+                decoding="async"
+                draggable={false}
+              />
+              <span className="photo-carousel__backdrop-veil" aria-hidden />
+              <img
+                className="photo-carousel__img photo-carousel__img--main"
+                src={photo.src}
+                alt={photo.alt}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                onError={() => onFail(id)}
+              />
+            </>
           ) : (
             <div
               className="photo-carousel__reserved"

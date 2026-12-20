@@ -19,13 +19,15 @@ import './BookPage.css'
 interface BookPageProps {
   page: ChapterPage
   onRestart?: () => void
+  /** Página saindo na virada — sem timers nem animações pesadas */
+  frozen?: boolean
 }
 
 function padChapter(index: number) {
   return String(index).padStart(2, '0')
 }
 
-export function BookPage({ page, onRestart }: BookPageProps) {
+export function BookPage({ page, onRestart, frozen = false }: BookPageProps) {
   const videos = page.videos ?? (page.video ? [page.video] : [])
   const isMediaPage = page.paragraphs.length === 0
 
@@ -46,6 +48,7 @@ export function BookPage({ page, onRestart }: BookPageProps) {
         isMediaPage ? 'book-page--media' : '',
         fitScreen ? 'book-page--fit-screen' : '',
         page.id === 'c8-final' ? 'book-page--final' : '',
+        frozen ? 'book-page--frozen' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -110,7 +113,7 @@ export function BookPage({ page, onRestart }: BookPageProps) {
         </div>
       ) : null}
 
-      {page.id === 'c8-final' ? <LoveTimeCounters /> : null}
+      {page.id === 'c8-final' && !frozen ? <LoveTimeCounters /> : null}
 
       {page.layout === 'calm' &&
       !page.paragraphs.length &&

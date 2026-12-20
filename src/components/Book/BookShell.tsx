@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { chapterPages, getChapterStarts } from '../../data/chapters'
 import { usePageTurn } from '../../hooks/usePageTurn'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -7,6 +14,8 @@ import { BookPage } from '../BookPage/BookPage'
 import { BookNavigation } from '../Navigation/BookNavigation'
 import { BookMusicPlayer } from '../media/BookMusicPlayer'
 import './BookShell.css'
+
+const PAGE_TURN_MS = 400
 
 interface BookShellProps {
   isEntering: boolean
@@ -30,6 +39,7 @@ export function BookShell({
 }: BookShellProps) {
   const reducedMotion = usePrefersReducedMotion()
   const swipeRef = useRef<HTMLDivElement>(null)
+  const activePageRef = useRef<HTMLDivElement>(null)
   const lastIndex = useRef(pageIndex)
   const [leaving, setLeaving] = useState<LeavingPage | null>(null)
   const chapters = useMemo(() => getChapterStarts(chapterPages), [])
@@ -42,7 +52,7 @@ export function BookShell({
   const prevChapter = chapters.find((item) => item.index === current.chapterIndex - 1)
   const nextChapter = chapters.find((item) => item.index === current.chapterIndex + 1)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (lastIndex.current === pageIndex) return
     if (reducedMotion) {
       lastIndex.current = pageIndex
@@ -79,17 +89,30 @@ export function BookShell({
     if (nextChapter) goTo(nextChapter.startPage)
   }, [goTo, nextChapter])
 
-  const { dragX, dragging } = usePageTurn(swipeRef, {
+  const handleDrag = useCallback((offsetX: number) => {
+    const el = activePageRef.current
+    if (!el) return
+    if (offsetX === 0) {
+      el.style.removeProperty('transform')
+      el.style.removeProperty('transition')
+      return
+    }
+    el.style.transition = 'none'
+    el.style.transform = `translate3d(${offsetX * 0.88}px, 0, 0)`
+  }, [])
+
+  const { dragging } = usePageTurn(swipeRef, {
     onNext: goForward,
     onPrev: goBack,
     canNext: canGoForward,
     canPrev: canGoBack,
     enabled: true,
+    onDrag: handleDrag,
   })
 
   useEffect(() => {
     if (!leaving) return
-    const timer = window.setTimeout(() => setLeaving(null), 560)
+    const timer = window.setTimeout(() => setLeaving(null), PAGE_TURN_MS + 80)
     return () => window.clearTimeout(timer)
   }, [leaving])
 
@@ -110,12 +133,7 @@ export function BookShell({
     leaving !== null &&
     leaving.page.chapterIndex !== 8
 
-  const dragStyle = dragging
-    ? {
-        transform: `translateX(${dragX * 0.82}px) rotateY(${-dragX / 38}deg) scale(${1 - Math.min(Math.abs(dragX) / 2400, 0.03)})`,
-        transition: 'none',
-      }
-    : undefined
+  const turning = Boolean(leaving) && !reducedMotion
 
   return (
     <div
@@ -125,7 +143,16 @@ export function BookShell({
       <div className="book-shell__frame">
         <div className="book-shell__binding" aria-hidden />
 
-        <div ref={swipeRef} className="book-shell__viewport">
+        <div
+          ref={swipeRef}
+          className={[
+            'book-shell__viewport',
+            dragging ? 'book-shell__viewport--dragging' : '',
+            turning ? 'book-shell__viewport--turning' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           {leaving && !reducedMotion ? (
             <div
               key={`${leaving.page.id}-leave`}
@@ -135,28 +162,27 @@ export function BookShell({
               }}
               aria-hidden
             >
-              <BookPage page={leaving.page} />
+              <BookPage page={leaving.page} frozen />
             </div>
           ) : null}
 
           <div
             key={current.id}
+            ref={activePageRef}
             className={[
               'book-shell__page',
               dragging ? 'book-shell__page--dragging' : '',
-              leaving && !reducedMotion
-                ? `book-shell__page--enter-${leaving.dir}`
-                : '',
+              turning ? `book-shell__page--enter-${leaving?.dir ?? 'next'}` : '',
               chapterChanged && !reducedMotion
                 ? 'book-shell__page--enter-chapter'
                 : '',
               closingArrive && !reducedMotion
                 ? 'book-shell__page--enter-closing'
                 : '',
+              !turning && !dragging ? 'book-shell__page--settled' : '',
             ]
               .filter(Boolean)
               .join(' ')}
-            style={dragStyle}
           >
             <BookPage page={current} onRestart={onRestart} />
           </div>
