@@ -14,7 +14,7 @@ export function BookMusicPlayer({ variant = 'book' }: BookMusicPlayerProps) {
   const disabled = status === 'unavailable' || status === 'loading'
   const statusLabel =
     status === 'unavailable'
-      ? 'Coloque o arquivo em public/audio/musica-principal.mp3'
+      ? 'Coloque o MP3 da trilha em public/audio/'
       : status === 'loading'
         ? 'Carregando trilha…'
         : isPlaying

@@ -20,7 +20,7 @@ export interface AudioTrackConfig {
 export const audioTracks = {
   main: {
     id: 'main',
-    src: '/audio/musica-principal.mp3',
+    src: '/audio/ssstik.io_1797785779107.mp3',
     coverArt: '/images/audio/capa-player.jpg',
     title: 'BB',
     subtitle: 'somos coisa de alma',

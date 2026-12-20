@@ -1,8 +1,8 @@
 Trilha principal do livro: BB somos coisa de alma
 
-Coloque o arquivo aqui com este nome:
+Trilha ativa (ver src/data/audio.ts):
 
-  musica-principal.mp3
+  ssstik.io_1797785779107.mp3
 
 (Exporte ou renomeie o MP3 da música que você tem direito de usar.)
 
