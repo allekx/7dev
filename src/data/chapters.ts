@@ -170,7 +170,7 @@ export const chapterPages: ChapterPage[] = [
     chapterTitle: 'Tanta coisa que já vivemos...',
     layout: 'collage',
     paragraphs: [
-      'Nossos passeios, nossos mêsversários, nossas pinturas, nossos vídeos e todas aquelas brincadeiras que só a gente entende. São tantas pequenas lembranças que eu gostaria de guardar todas. E sabe o que é mais legal? Ainda temos muita coisa para viver e registrar.',
+      'Nossos passeios, nossos mêsversários, nossos vídeos e todas aquelas brincadeiras que só a gente entende. São tantas pequenas lembranças que eu gostaria de guardar todas. E sabe o que é mais legal? Ainda temos muita coisa para viver e registrar.',
     ],
   },
   {

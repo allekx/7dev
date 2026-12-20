@@ -30,6 +30,23 @@ Qualquer hospedagem de **site estático** funciona. Exemplos:
 
 Envie também a pasta `public/` (Vite copia automaticamente para `dist/` no build).
 
+### Vídeo final (capítulo 8 — senha)
+
+O arquivo é grande demais para o GitHub. Use **Google Drive**:
+
+1. Envie o vídeo no Drive.
+2. Compartilhar → **Qualquer pessoa com o link** → permissão **Leitor**.
+3. Copie o link (formato `https://drive.google.com/file/d/XXXX/view?usp=sharing`).
+4. Na raiz do projeto, crie `.env` (veja `.env.example`):
+
+```env
+VITE_FINAL_VIDEO_URL=https://drive.google.com/file/d/SEU_ID_AQUI/view?usp=sharing
+```
+
+5. No **Vercel/Netlify**, adicione a mesma variável `VITE_FINAL_VIDEO_URL` nas configurações do projeto e faça um novo deploy.
+
+O app abre o player do Drive dentro do popup (iframe). O `.mp4` em `public/videos/` está no `.gitignore` — pode ficar só na sua máquina para testes locais com `VITE_FINAL_VIDEO_URL` ou com o arquivo local e `path` temporário no manifest.
+
 ---
 
 ## Onde colocar a música

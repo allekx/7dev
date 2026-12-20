@@ -39,6 +39,8 @@ export interface VideoItem {
   poster?: string
   label?: string
   compact?: boolean
+  /** Google Drive e similares — player em iframe */
+  embed?: boolean
 }
 
 export interface ChapterPage {

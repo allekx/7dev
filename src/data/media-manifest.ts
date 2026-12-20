@@ -1070,7 +1070,7 @@ export const mediaFiles = {
   },
   'cap08-video-surpresa': {
     kind: 'video',
-    path: '/videos/capitulo-08-surpresa.mp4',
+    path: 'https://drive.google.com/file/d/1k6Tlju4hMrQKDmwUvF2bmU3VFCKUj1CH/view?usp=sharing',
     role: 'Vídeo secreto (senha) na foto principal da página final',
     chapter: 8,
   },

@@ -1,4 +1,8 @@
 import type { PhotoItem, PhotoSize, VideoItem } from '../types/book'
+import {
+  resolveCap08VideoSrc,
+  shouldEmbedVideo,
+} from '../utils/videoSource'
 import { mediaFiles, type MediaEntry, type MediaFileKey } from './media-manifest'
 
 export function mediaPhoto(
@@ -54,10 +58,16 @@ export function mediaVideo(
   if (entry.kind !== 'video') {
     throw new Error(`${key} não é um vídeo no manifesto`)
   }
+  const src =
+    key === 'cap08-video-surpresa'
+      ? resolveCap08VideoSrc(entry.path)
+      : entry.path
+
   return {
     type: 'video',
     slot: key,
-    src: entry.path,
+    src,
+    embed: src ? shouldEmbedVideo(src) : undefined,
     poster:
       options.posterKey && mediaFiles[options.posterKey].kind === 'image'
         ? mediaFiles[options.posterKey].path

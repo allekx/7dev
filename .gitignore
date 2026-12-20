@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Vídeo final é grande — use Google Drive + VITE_FINAL_VIDEO_URL
+public/videos/*.mp4
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

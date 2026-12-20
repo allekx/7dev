@@ -26,6 +26,7 @@ export function SecretHeroVideo({
   const [imageFailed, setImageFailed] = useState(false)
   const [pinOpen, setPinOpen] = useState(false)
   const [videoOpen, setVideoOpen] = useState(false)
+  const [videoPrepDone, setVideoPrepDone] = useState(false)
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState(false)
   const [videoUnavailable, setVideoUnavailable] = useState(false)
@@ -47,6 +48,7 @@ export function SecretHeroVideo({
       node.currentTime = 0
     }
     setVideoOpen(false)
+    setVideoPrepDone(false)
     setVideoUnavailable(false)
   }, [])
 
@@ -224,26 +226,62 @@ export function SecretHeroVideo({
                 ×
               </button>
               <div
-                className="secret-video-popup__dialog"
+                className={[
+                  'secret-video-popup__dialog',
+                  videoPrepDone ? 'secret-video-popup__dialog--landscape' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 role="dialog"
                 aria-modal="true"
                 aria-label={video.label ?? 'Vídeo'}
                 onClick={(event) => event.stopPropagation()}
               >
-                {video.src && !videoUnavailable ? (
-                  <div className="secret-video-popup__frame">
-                    <video
-                      ref={playerRef}
-                      className="secret-video-popup__player"
-                      src={video.src}
-                      poster={video.poster ?? photo.src}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      onError={() => setVideoUnavailable(true)}
+                {video.src && !videoUnavailable && !videoPrepDone ? (
+                  <div className="secret-video-prep">
+                    <div className="secret-video-prep__icon" aria-hidden>
+                      <span className="secret-video-prep__phone" />
+                      <span className="secret-video-prep__rotate">↻</span>
+                    </div>
+                    <p className="secret-video-prep__lead">
+                      Vire o celular na horizontal para assistir.
+                    </p>
+                    <p className="secret-video-prep__hint">
+                      Use fones de ouvido para uma experiência melhor.
+                    </p>
+                    <button
+                      type="button"
+                      className="secret-video-prep__start"
+                      onClick={() => setVideoPrepDone(true)}
                     >
-                      <track kind="captions" />
-                    </video>
+                      Assistir
+                    </button>
+                  </div>
+                ) : video.src && !videoUnavailable && videoPrepDone ? (
+                  <div className="secret-video-popup__frame secret-video-popup__frame--landscape">
+                    {video.embed ? (
+                      <iframe
+                        className="secret-video-popup__embed"
+                        src={video.src}
+                        title={video.label ?? 'Vídeo final'}
+                        allow="autoplay; encrypted-media; fullscreen"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
+                    ) : (
+                      <video
+                        ref={playerRef}
+                        className="secret-video-popup__player"
+                        src={video.src}
+                        poster={video.poster ?? photo.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        onError={() => setVideoUnavailable(true)}
+                      >
+                        <track kind="captions" />
+                      </video>
+                    )}
                   </div>
                 ) : (
                   <p className="secret-video-popup__pending" role="status">
