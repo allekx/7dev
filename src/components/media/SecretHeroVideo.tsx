@@ -25,15 +25,13 @@ export function SecretHeroVideo({
 }: SecretHeroVideoProps) {
   const [imageFailed, setImageFailed] = useState(false)
   const [pinOpen, setPinOpen] = useState(false)
-  const [videoOpen, setVideoOpen] = useState(false)
-  const [videoPrepDone, setVideoPrepDone] = useState(false)
+  const [prepOpen, setPrepOpen] = useState(false)
   const [pin, setPin] = useState('')
   const [pinError, setPinError] = useState(false)
-  const [videoUnavailable, setVideoUnavailable] = useState(false)
   const pinInputRef = useRef<HTMLInputElement>(null)
-  const playerRef = useRef<HTMLVideoElement>(null)
 
   const showImage = Boolean(photo.src) && !imageFailed
+  const videoUrl = video.src
 
   const closePin = useCallback(() => {
     setPinOpen(false)
@@ -41,32 +39,30 @@ export function SecretHeroVideo({
     setPinError(false)
   }, [])
 
-  const closeVideo = useCallback(() => {
-    const node = playerRef.current
-    if (node) {
-      node.pause()
-      node.currentTime = 0
-    }
-    setVideoOpen(false)
-    setVideoPrepDone(false)
-    setVideoUnavailable(false)
+  const closePrep = useCallback(() => {
+    setPrepOpen(false)
   }, [])
 
-  const openVideoAfterPin = useCallback(() => {
+  const openPrepAfterPin = useCallback(() => {
     closePin()
-    setVideoOpen(true)
+    setPrepOpen(true)
   }, [closePin])
+
+  const goToVideo = useCallback(() => {
+    if (!videoUrl) return
+    window.location.assign(videoUrl)
+  }, [videoUrl])
 
   const submitPin = useCallback(
     (event?: FormEvent) => {
       event?.preventDefault()
       if (matchesFinalSurprisePin(pin)) {
-        openVideoAfterPin()
+        openPrepAfterPin()
       } else {
         setPinError(true)
       }
     },
-    [pin, openVideoAfterPin],
+    [pin, openPrepAfterPin],
   )
 
   useEffect(() => {
@@ -83,13 +79,13 @@ export function SecretHeroVideo({
   }, [pinOpen, closePin])
 
   useEffect(() => {
-    if (!videoOpen) return
+    if (!prepOpen) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeVideo()
+      if (event.key === 'Escape') closePrep()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [videoOpen, closeVideo])
+  }, [prepOpen, closePrep])
 
   const tilt = 0.5
 
@@ -209,41 +205,36 @@ export function SecretHeroVideo({
           )
         : null}
 
-      {videoOpen
+      {prepOpen
         ? createPortal(
             <div
-              className="secret-video-popup"
+              className="secret-pin-overlay"
               data-no-swipe
               role="presentation"
-              onClick={closeVideo}
+              onClick={closePrep}
             >
-              <button
-                type="button"
-                className="secret-video-popup__close"
-                onClick={closeVideo}
-                aria-label="Fechar vídeo"
-              >
-                ×
-              </button>
               <div
-                className={[
-                  'secret-video-popup__dialog',
-                  videoPrepDone ? 'secret-video-popup__dialog--landscape' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                className="secret-video-prep"
                 role="dialog"
                 aria-modal="true"
-                aria-label={video.label ?? 'Vídeo'}
+                aria-labelledby="secret-video-prep-title"
                 onClick={(event) => event.stopPropagation()}
               >
-                {video.src && !videoUnavailable && !videoPrepDone ? (
-                  <div className="secret-video-prep">
+                <button
+                  type="button"
+                  className="secret-pin__close"
+                  onClick={closePrep}
+                  aria-label="Fechar"
+                >
+                  ×
+                </button>
+                {videoUrl ? (
+                  <>
                     <div className="secret-video-prep__icon" aria-hidden>
                       <span className="secret-video-prep__phone" />
                       <span className="secret-video-prep__rotate">↻</span>
                     </div>
-                    <p className="secret-video-prep__lead">
+                    <p id="secret-video-prep-title" className="secret-video-prep__lead">
                       Vire o celular na horizontal para assistir.
                     </p>
                     <p className="secret-video-prep__hint">
@@ -252,39 +243,13 @@ export function SecretHeroVideo({
                     <button
                       type="button"
                       className="secret-video-prep__start"
-                      onClick={() => setVideoPrepDone(true)}
+                      onClick={goToVideo}
                     >
                       Assistir
                     </button>
-                  </div>
-                ) : video.src && !videoUnavailable && videoPrepDone ? (
-                  <div className="secret-video-popup__frame secret-video-popup__frame--landscape">
-                    {video.embed ? (
-                      <iframe
-                        className="secret-video-popup__embed"
-                        src={video.src}
-                        title={video.label ?? 'Vídeo final'}
-                        allow="autoplay; encrypted-media; fullscreen"
-                        allowFullScreen
-                        referrerPolicy="no-referrer-when-downgrade"
-                      />
-                    ) : (
-                      <video
-                        ref={playerRef}
-                        className="secret-video-popup__player"
-                        src={video.src}
-                        poster={video.poster ?? photo.src}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        onError={() => setVideoUnavailable(true)}
-                      >
-                        <track kind="captions" />
-                      </video>
-                    )}
-                  </div>
+                  </>
                 ) : (
-                  <p className="secret-video-popup__pending" role="status">
+                  <p className="secret-video-prep__hint" role="status">
                     O vídeo será adicionado em breve.
                   </p>
                 )}

@@ -45,7 +45,7 @@ VITE_FINAL_VIDEO_URL=https://drive.google.com/file/d/SEU_ID_AQUI/view?usp=sharin
 
 5. No **Vercel/Netlify**, adicione a mesma variável `VITE_FINAL_VIDEO_URL` nas configurações do projeto e faça um novo deploy.
 
-O app abre o player do Drive dentro do popup (iframe). O `.mp4` em `public/videos/` está no `.gitignore` — pode ficar só na sua máquina para testes locais com `VITE_FINAL_VIDEO_URL` ou com o arquivo local e `path` temporário no manifest.
+Depois da senha, o app **redireciona para a página do Drive** (player em tela cheia no Google). O `.mp4` em `public/videos/` está no `.gitignore` — pode ficar só na sua máquina para testes locais.
 
 ---
 

@@ -1,8 +1,5 @@
 import type { PhotoItem, PhotoSize, VideoItem } from '../types/book'
-import {
-  resolveCap08VideoSrc,
-  shouldEmbedVideo,
-} from '../utils/videoSource'
+import { resolveCap08VideoSrc } from '../utils/videoSource'
 import { mediaFiles, type MediaEntry, type MediaFileKey } from './media-manifest'
 
 export function mediaPhoto(
@@ -67,7 +64,6 @@ export function mediaVideo(
     type: 'video',
     slot: key,
     src,
-    embed: src ? shouldEmbedVideo(src) : undefined,
     poster:
       options.posterKey && mediaFiles[options.posterKey].kind === 'image'
         ? mediaFiles[options.posterKey].path
