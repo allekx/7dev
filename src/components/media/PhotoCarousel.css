@@ -1,0 +1,207 @@
+.photo-carousel {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 0;
+  width: 100%;
+  margin: 0 -0.15rem;
+}
+
+.photo-carousel__tap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: min(58vh, 420px);
+  max-height: min(62vh, 460px);
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--color-paper-edge);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 6px 20px rgba(61, 53, 56, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.25s ease;
+}
+
+.photo-carousel__tap:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 24px rgba(107, 58, 66, 0.1);
+}
+
+.photo-carousel__tap:active {
+  transform: scale(0.992);
+  transition: transform 0.14s ease;
+}
+
+.photo-carousel__pulse {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(232, 212, 208, 0.2) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: carousel-tap-pulse 0.55s ease-out both;
+}
+
+.photo-carousel__frame {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-cream);
+  animation: carousel-photo-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.photo-carousel__img {
+  width: 100%;
+  height: 100%;
+  min-height: min(52vh, 380px);
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photo-carousel__reserved {
+  height: 100%;
+  min-height: min(52vh, 380px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px dashed var(--color-rose-deep);
+}
+
+.photo-carousel__hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-wine-soft);
+  opacity: 0.75;
+}
+
+.photo-carousel__counter {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+}
+
+.photo-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-bottom: 0.15rem;
+}
+
+.photo-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-rose-deep);
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.photo-carousel__dot--active {
+  opacity: 1;
+  background: var(--color-wine-soft);
+  transform: scale(1.15);
+}
+
+@keyframes carousel-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateX(18px);
+    filter: brightness(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes carousel-tap-pulse {
+  from {
+    opacity: 0.85;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.book-page--carousel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.book-page--carousel .book-page__header {
+  flex-shrink: 0;
+  margin-bottom: 0.45rem;
+}
+
+.book-page--carousel .book-page__heading {
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  line-height: 1.28;
+}
+
+.book-page--carousel .floral-corner {
+  opacity: 0.22;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .photo-carousel__tap {
+    min-height: 36vh;
+    max-height: 42vh;
+  }
+
+  .photo-carousel__img,
+  .photo-carousel__reserved {
+    min-height: 30vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel__frame,
+  .photo-carousel__pulse {
+    animation: none !important;
+  }
+
+  .photo-carousel__tap:active {
+    transform: none;
+  }
+}

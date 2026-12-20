@@ -2,6 +2,7 @@ export type PageLayout =
   | 'letter'
   | 'album'
   | 'intimate'
+  | 'carousel'
   | 'featured'
   | 'proposal'
   | 'collage'

@@ -1,5 +1,19 @@
-import type { ChapterPage } from '../types/book'
+import type { ChapterPage, PhotoSize } from '../types/book'
 import { mediaPhoto, mediaVideo } from './media'
+import type { MediaFileKey } from './media-manifest'
+
+const cap05CollageSizes: PhotoSize[] = ['polaroid', 'small', 'small', 'polaroid']
+
+const cap05AlbumPhotos = Array.from({ length: 45 }, (_, index) => {
+  const num = index + 1
+  const padded = String(num).padStart(2, '0')
+  const key = `cap05-galeria-${padded}` as MediaFileKey
+  const size = cap05CollageSizes[index % cap05CollageSizes.length]
+  return mediaPhoto(key, {
+    alt: `Lembrança ${num} — capítulo 05`,
+    size,
+  })
+})
 
 export const chapterPages: ChapterPage[] = [
   {
@@ -48,19 +62,17 @@ export const chapterPages: ChapterPage[] = [
     id: 'c2-foto',
     chapterIndex: 2,
     chapterTitle: 'Quando comecei a olhar diferente para você',
-    layout: 'intimate',
+    layout: 'carousel',
     paragraphs: [],
     photos: [
-      mediaPhoto('cap02-principal', {
-        alt: 'Foto principal — capítulo 02',
-        caption: 'Foto principal',
-        size: 'hero',
-      }),
-      mediaPhoto('cap02-detalhe', {
-        alt: 'Detalhe — capítulo 02',
-        caption: 'Detalhe',
-        size: 'polaroid',
-      }),
+      mediaPhoto('cap02-slide-01', { alt: 'Foto 1 — capítulo 02' }),
+      mediaPhoto('cap02-slide-02', { alt: 'Foto 2 — capítulo 02' }),
+      mediaPhoto('cap02-slide-03', { alt: 'Foto 3 — capítulo 02' }),
+      mediaPhoto('cap02-slide-04', { alt: 'Foto 4 — capítulo 02' }),
+      mediaPhoto('cap02-slide-05', { alt: 'Foto 5 — capítulo 02' }),
+      mediaPhoto('cap02-slide-06', { alt: 'Foto 6 — capítulo 02' }),
+      mediaPhoto('cap02-slide-07', { alt: 'Foto 7 — capítulo 02' }),
+      mediaPhoto('cap02-slide-08', { alt: 'Foto 8 — capítulo 02' }),
     ],
   },
   {
@@ -83,8 +95,8 @@ export const chapterPages: ChapterPage[] = [
     paragraphs: [],
     photos: [
       mediaPhoto('cap03-memoria', {
-        alt: 'Espaço de memória — capítulo 03',
-        caption: 'Espaço de memória',
+        alt: 'Beijo aranha — capítulo 03',
+        caption: 'Beijo aranha',
         size: 'hero',
       }),
     ],
@@ -106,19 +118,48 @@ export const chapterPages: ChapterPage[] = [
     layout: 'proposal',
     paragraphs: [],
     photos: [
-      mediaPhoto('cap04-piquenique', {
-        alt: 'Piquenique — capítulo 04',
-        caption: 'Piquenique',
+      mediaPhoto('cap04-slide-01', {
+        alt: 'Foto 1 — pedido de namoro',
+        size: 'hero',
+      }),
+      mediaPhoto('cap04-slide-02', {
+        alt: 'Foto 2 — pedido de namoro',
         size: 'polaroid',
       }),
-      mediaPhoto('cap04-aliancas', {
-        alt: 'Alianças — capítulo 04',
-        caption: 'Alianças',
+      mediaPhoto('cap04-slide-03', {
+        alt: 'Foto 3 — pedido de namoro',
         size: 'polaroid',
       }),
-      mediaPhoto('cap04-pinturas', {
-        alt: 'Pinturas — capítulo 04',
-        caption: 'Pinturas',
+      mediaPhoto('cap04-slide-04', {
+        alt: 'Foto 4 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-05', {
+        alt: 'Foto 5 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-06', {
+        alt: 'Foto 6 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-07', {
+        alt: 'Foto 7 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-08', {
+        alt: 'Foto 8 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-09', {
+        alt: 'Foto 9 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-11', {
+        alt: 'Foto 11 — pedido de namoro',
+        size: 'polaroid',
+      }),
+      mediaPhoto('cap04-slide-10', {
+        alt: 'Foto 10 — pedido de namoro',
         size: 'wide',
       }),
     ],
@@ -149,27 +190,7 @@ export const chapterPages: ChapterPage[] = [
     chapterTitle: 'Tanta coisa que já vivemos...',
     layout: 'collage',
     paragraphs: [],
-    photos: [
-      mediaPhoto('cap05-galeria-1', {
-        alt: 'Galeria 1 — capítulo 05',
-        caption: 'Passeio',
-        size: 'polaroid',
-      }),
-      mediaPhoto('cap05-galeria-2', {
-        alt: 'Galeria 2 — capítulo 05',
-        caption: 'Mêsversário',
-        size: 'small',
-      }),
-      mediaPhoto('cap05-galeria-3', {
-        alt: 'Galeria 3 — capítulo 05',
-        caption: 'Pintura',
-        size: 'small',
-      }),
-      mediaPhoto('cap05-galeria-4', {
-        alt: 'Galeria 4 — capítulo 05',
-        size: 'polaroid',
-      }),
-    ],
+    photos: cap05AlbumPhotos,
   },
   {
     id: 'c5-videos',

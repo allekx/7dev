@@ -1,8 +1,10 @@
 import type { ChapterPage } from '../../types/book'
+import { cap05CollageLoveNotes } from '../../data/cap05-collage-notes'
 import { ClosingSurprise } from '../decor/ClosingSurprise'
 import { FloralCorner } from '../decor/FloralCorner'
 import { PageDoodles } from '../decor/PageDoodles'
 import { SpiderThread } from '../decor/SpiderThread'
+import { PhotoCarousel } from '../media/PhotoCarousel'
 import { PhotoGallery } from '../media/PhotoGallery'
 import { VideoSlot } from '../media/VideoSlot'
 import './BookPage.css'
@@ -54,8 +56,17 @@ export function BookPage({ page, onRestart }: BookPageProps) {
         </div>
       ) : null}
 
-      {page.photos?.length ? (
-        <PhotoGallery photos={page.photos} layout={page.layout} />
+      {page.photos?.length && page.layout === 'carousel' ? (
+        <PhotoCarousel photos={page.photos} />
+      ) : null}
+      {page.photos?.length && page.layout !== 'carousel' ? (
+        <PhotoGallery
+          photos={page.photos}
+          layout={page.layout}
+          collageLoveNotes={
+            page.id === 'c5-album' ? cap05CollageLoveNotes : undefined
+          }
+        />
       ) : null}
 
       {videos.length > 0 ? (

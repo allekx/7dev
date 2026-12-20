@@ -1,6 +1,6 @@
 # Uma história nossa — livro digital
 
-Experiência interativa em formato de livro, como presente personalizado para **Anne Gabrielly**. Oito capítulos, dezoito páginas, navegação por folhas (sem rolagem longa), fotos, vídeos, ícones decorativos e trilha sonora opcional.
+Experiência interativa em formato de livro, como presente personalizado para **Anne Gabrielly**. Oito capítulos, dezoito páginas, navegação por folhas (sem rolagem longa), fotos, vídeos, ícones decorativos e trilha sonora (**BB** — *somos coisa de alma*).
 
 **Stack:** React 19, TypeScript, Vite 8 — apenas CSS (sem bibliotecas de UI).
 
@@ -13,14 +13,14 @@ npm run dev
 
 Abra **http://localhost:5173** (atualiza ao salvar os arquivos).
 
-Para testar como em produção:
+Para testar como em produção (igual ao deploy):
 
 ```bash
 npm run build
 npm run preview
 ```
 
-O preview costuma rodar em **http://127.0.0.1:4173** — ele usa a pasta `dist/` gerada pelo `build`. Depois de mudar textos ou mídia, rode `npm run build` de novo ou use o `dev`. Se algo parecer desatualizado no navegador, use **Ctrl + Shift + R** (fotos em especial podem ficar em cache).
+O preview costuma rodar em **http://127.0.0.1:4173** — usa a pasta `dist/`. **Sempre rode `npm run build` antes de publicar** na hospedagem. Se algo parecer antigo no navegador, use **Ctrl + Shift + R** (fotos e áudio podem ficar em cache).
 
 ```bash
 npm run lint   # oxlint
@@ -28,55 +28,66 @@ npm run lint   # oxlint
 
 ## O que o livro oferece
 
-- **Tela de capa:** fundo com `capa.jpg` em opacidade baixa; miniatura do livro com a mesma arte atrás de «nossa história»
-- Abertura animada e botão «Abrir nossa história»
+- **Tela de capa:** «Para Anne Gabrielly», livrinho com `capa.jpg`, fundo da tela com a mesma imagem em opacidade baixa, botão «Abrir nossa história», **player fixo embaixo**
 - **8 capítulos** em **18 páginas**, cada um com composição visual própria
-- Ícones fofos nos cantos das páginas (Homem-Aranha / Hello Kitty)
+- **Datas** (mês/ano): só nas páginas **com texto**; páginas só de foto/vídeo mostram capítulo + título
+- Ícones fofos nos cantos (Homem-Aranha / Hello Kitty)
 - Navegação por setas, pontos de capítulo, teclado e gestos (swipe / arrastar)
-- Rotas com hash: `#/` (capa) e `#/pagina/1` … `#/pagina/18`
-- Player de música discreto (capa + rodapé do livro) — sem autoplay
+- Rotas: `#/` (capa) e `#/pagina/1` … `#/pagina/18`
+- **Música:** toca em loop; volume padrão **30%**; capa do player em `images/audio/capa-player.jpg`
 - Fotos e vídeos com espaço reservado quando o arquivo ainda não existe
+
+### Áudio no celular
+
+Navegadores **bloqueiam som automático** ao abrir o link sem toque. O app tenta tocar ao carregar e, no mobile, inicia quando:
+
+- a pessoa toca **«Abrir nossa história»**, ou  
+- toca o **player**, ou  
+- faz o **primeiro toque** na tela.
+
+Não dá para garantir play só abrindo o URL, sem interação — é limitação do iOS/Android.
 
 ## Editar conteúdo sem mexer nos componentes
 
 | Arquivo | Uso |
 |---------|-----|
-| `src/data/chapters.ts` | Textos, títulos, legendas das fotos (`caption`), assinatura, ordem das páginas |
-| `src/data/media-manifest.ts` | Caminhos e papéis de cada imagem e vídeo |
-| `src/data/media.ts` | Helpers `mediaPhoto` / `mediaVideo` (referenciados em `chapters.ts`) |
-| `src/data/audio.ts` | Trilha principal e caminhos de áudio |
-| `src/data/page-doodles.ts` | Qual ícone fofinho aparece em cada página |
+| `src/data/chapters.ts` | Textos, títulos, legendas (`caption`), `dateLabel`, assinatura, páginas |
+| `src/data/media-manifest.ts` | Caminhos de imagens e vídeos |
+| `src/data/media.ts` | `mediaPhoto` / `mediaVideo` |
+| `src/data/audio.ts` | MP3, título/subtítulo do player, `coverArt` |
+| `src/data/page-doodles.ts` | Ícones fofos por página |
 
-### Onde ficam as imagens
+### Mídia em `public/`
 
-O site **só lê** arquivos em `public/`. A pasta `assets/` é o seu arquivo de trabalho; depois de trocar uma foto lá, **copie de novo** para `public/` (mesmos nomes de destino abaixo).
+O site **só lê** `public/`. `assets/` é arquivo de trabalho — após trocar arquivos, **copie de novo** para `public/`.
 
-| Pasta em `public/` | Conteúdo |
-|--------------------|----------|
-| `images/capa/capa.jpg` | Arte da capa (fundo da tela + face do livrinho) |
-| `images/decor/` | PNGs decorativos nas páginas |
-| `images/capitulo-01/` … `capitulo-08/` | Fotos da história |
+| Caminho | Uso |
+|---------|-----|
+| `images/capa/capa.jpg` | Capa do livrinho + fundo da tela inicial |
+| `images/audio/capa-player.jpg` | Miniatura do player (original: `assets/img icons/capa player.jpeg`) |
+| `audio/musica-principal.mp3` | Trilha **BB** (nome exibido em `audio.ts`) |
+| `images/decor/` | PNGs decorativos |
+| `images/capitulo-01/` … `08/` | Fotos por capítulo |
 | `videos/` | Vídeos especiais |
-| `audio/` | `musica-principal.mp3` |
+
+Trocar música: substitua `musica-principal.mp3` e ajuste título/subtítulo/`coverArt` em `src/data/audio.ts`.
 
 ### Originais em `assets/`
 
 ```
 assets/
-  img icons/          ← capa.jpg, ícones fofos (PNG)
-  img nossas/         ← fotos de vocês, por momento/capítulo
-    amigos/           ← capítulo 01 (já configurado)
+  img icons/           ← capa.jpg, capa player.jpeg, ícones fofos
+  img nossas/
+    amigos/            ← capítulo 01 (3 fotos)
 ```
 
-**Capítulo 01 — Quando éramos só amigos** (`#/pagina/2`):
+**Capítulo 01** (`#/pagina/2` — fotos):
 
-| Arquivo em `assets/img nossas/amigos/` | Copiar para `public/images/capitulo-01/` | Na página |
-|----------------------------------------|------------------------------------------|-----------|
-| `foto principal.jpeg` | `principal.jpg` | Foto grande (legenda: **Amizade**, em `chapters.ts`) |
-| `primeira img.jpeg` | `secundaria-1.jpg` | Foto menor |
-| `segunda img.jpeg` | `secundaria-2.jpg` | Foto menor |
-
-Exemplo no PowerShell (na raiz do projeto), após substituir as fotos em `assets`:
+| Em `assets/img nossas/amigos/` | → `public/images/capitulo-01/` | Legenda |
+|--------------------------------|----------------------------------|---------|
+| `foto principal.jpeg` | `principal.jpg` | **Amizade** (`chapters.ts`) |
+| `primeira img.jpeg` | `secundaria-1.jpg` | — |
+| `segunda img.jpeg` | `secundaria-2.jpg` | — |
 
 ```powershell
 Copy-Item -LiteralPath "assets\img nossas\amigos\foto principal.jpeg" -Destination "public\images\capitulo-01\principal.jpg" -Force
@@ -84,50 +95,44 @@ Copy-Item -LiteralPath "assets\img nossas\amigos\primeira img.jpeg" -Destination
 Copy-Item -LiteralPath "assets\img nossas\amigos\segunda img.jpeg" -Destination "public\images\capitulo-01\secundaria-2.jpg" -Force
 ```
 
-Para os outros capítulos, use os nomes listados em **[PUBLICACAO.md](./PUBLICACAO.md)** e crie pastas em `assets/img nossas/` se quiser o mesmo fluxo (ex.: `namoro/`, `pedido/`).
+Demais capítulos: **[PUBLICACAO.md](./PUBLICACAO.md)**.
 
-### Ajustar só o visual da abertura
+### Visual da abertura
 
-- **Miniatura do livro** (arte nítida, «nossa história»): `src/components/Cover/Cover.css` — `cover__book-art`, `cover__book-face`
-- **Fundo da página inteira** (opacidade do `capa.jpg`): `Cover.css` — `cover-scene__backdrop-img`, `cover-scene__glass`
+- **Livrinho** (sem mexer se estiver ok): `Cover.css` — `cover__book-art`, `cover__book-face`
+- **Fundo da tela:** `Cover.css` — `cover-scene__backdrop-img`, `cover-scene__glass`
+- **Player mais embaixo:** `Cover.css` — `.cover .book-music--cover`
 
-## Publicar e checklist de mídia
+Lógica do áudio: `src/context/BookAudioContext.tsx`.
 
-Guia completo (deploy, todos os arquivos, checklist): **[PUBLICACAO.md](./PUBLICACAO.md)**.
+## Publicar
 
-Resumo rápido:
+Guia completo: **[PUBLICACAO.md](./PUBLICACAO.md)**.
 
-- Capa: `public/images/capa/capa.jpg`
-- Trilha: `public/audio/musica-principal.mp3`
-- Cap. 01: três fotos em `public/images/capitulo-01/` (ver tabela acima)
-- Demais capítulos: `public/images/capitulo-02/` … `capitulo-08/`
-- Vídeos: `public/videos/` (pedido cap. 4 + memórias cap. 5)
+1. `npm run build`
+2. Enviar a pasta **`dist/`** (e conteúdo de `public/` já entra no build)
+3. Testar no celular com toque em «Abrir nossa história» para ouvir a trilha
 
 ## Estrutura do projeto
 
 ```
 assets/
   img icons/
-  img nossas/amigos/     ← originais cap. 01
+  img nossas/amigos/
 public/
   images/capa/
+  images/audio/
   images/decor/
-  images/capitulo-XX/    ← o que o Vite publica no site
-  videos/
+  images/capitulo-XX/
   audio/
+  videos/
 src/
-  App.tsx
+  context/BookAudioContext.tsx
   data/
-  components/
-    Cover/
-    Book/
-    BookPage/
-    decor/
-    Navigation/
-    media/
+  components/Cover, Book, BookPage, decor, Navigation, media/
   styles/
 ```
 
 ## Licença e uso
 
-Projeto privado (`package.json`: `"private": true`). Mídia e músicas são de sua responsabilidade — use apenas material que você tenha direito de publicar.
+Projeto privado (`package.json`: `"private": true`). Use apenas mídia e músicas que você tenha direito de publicar.
