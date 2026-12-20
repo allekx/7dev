@@ -62,6 +62,51 @@
   animation: carousel-tap-pulse 0.55s ease-out both;
 }
 
+.photo-carousel__tap-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 42%;
+  z-index: 3;
+  font-size: 2.15rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation:
+    carousel-tap-hint-in 0.45s ease forwards,
+    carousel-tap-hint-tap 1.35s ease-in-out 0.45s infinite;
+  filter: drop-shadow(0 2px 5px rgba(107, 58, 66, 0.2));
+}
+
+.photo-carousel__tap-hint--still {
+  animation: carousel-tap-hint-in 0.45s ease forwards;
+}
+
+@keyframes carousel-tap-hint-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translate(6px, 4px) scale(0.92);
+  }
+  to {
+    opacity: 0.92;
+    transform: translateX(-50%) translate(0, 0) scale(1);
+  }
+}
+
+@keyframes carousel-tap-hint-tap {
+  0%,
+  100% {
+    transform: translateX(-50%) translate(0, 0);
+  }
+  48% {
+    transform: translateX(-50%) translate(-6px, 8px);
+  }
+  58% {
+    transform: translateX(-50%) translate(-4px, 6px);
+  }
+}
+
 .photo-carousel__frame {
   position: relative;
   z-index: 1;
@@ -233,6 +278,10 @@
   .photo-carousel__frame,
   .photo-carousel__pulse {
     animation: none !important;
+  }
+
+  .photo-carousel__tap-hint:not(.photo-carousel__tap-hint--still) {
+    animation: carousel-tap-hint-in 0.45s ease forwards;
   }
 
   .photo-carousel__tap:active {

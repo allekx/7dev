@@ -196,6 +196,7 @@ export function BookShell({
             canGoForward={canGoForward}
             canPrevChapter={Boolean(prevChapter)}
             canNextChapter={Boolean(nextChapter)}
+            showForwardTapHint={current.id === 'c1-texto'}
             onBack={goBack}
             onForward={goForward}
             onPrevChapter={goPrevChapter}

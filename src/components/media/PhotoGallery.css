@@ -114,6 +114,22 @@
   line-height: 0;
 }
 
+.photo-gallery__sticker--open {
+  pointer-events: auto;
+  cursor: zoom-in;
+  padding: 3px 3px 5px;
+  margin: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-gallery__sticker--open:focus-visible {
+  outline: 2px solid rgba(107, 58, 66, 0.45);
+  outline-offset: 2px;
+}
+
 .photo-gallery__sticker::after {
   content: '';
   position: absolute;
@@ -418,7 +434,8 @@
   line-height: 0;
 }
 
-.photo-gallery--collage .photo-gallery__open:focus-visible {
+.photo-gallery--collage .photo-gallery__open:focus-visible,
+.photo-gallery--calm .photo-gallery__open:focus-visible {
   outline: 2px solid var(--color-wine);
   outline-offset: 2px;
 }

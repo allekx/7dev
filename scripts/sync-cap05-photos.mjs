@@ -51,7 +51,7 @@ for (let n = 1; n <= total; n++) {
 }
 
 const startMarker = '  /* Capítulo 05 */'
-const endMarker = "  'cap05-video-1':"
+const endMarker = '  /* Capítulo 06 */'
 const start = manifest.indexOf(startMarker)
 const end = manifest.indexOf(endMarker)
 if (start === -1 || end === -1) {

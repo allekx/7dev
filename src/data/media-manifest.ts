@@ -999,19 +999,6 @@ export const mediaFiles = {
     role: 'Galeria — foto 131',
     chapter: 5,
   },
-  'cap05-video-1': {
-    kind: 'video',
-    path: '/videos/capitulo-05-memoria-01.mp4',
-    role: 'Vídeo curto 1 da colagem',
-    chapter: 5,
-  },
-  'cap05-video-2': {
-    kind: 'video',
-    path: '/videos/capitulo-05-memoria-02.mp4',
-    role: 'Vídeo curto 2 da colagem',
-    chapter: 5,
-  },
-
   /* Capítulo 06 */
   'cap06-nossa-foto': {
     kind: 'image',

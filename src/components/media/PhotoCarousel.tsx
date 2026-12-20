@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import type { PhotoItem } from '../../types/book'
 import './PhotoCarousel.css'
 
@@ -7,12 +8,21 @@ interface PhotoCarouselProps {
 }
 
 const TRANSITION_MS = 520
+const TAP_HINT_DELAY_MS = 2000
 
 export function PhotoCarousel({ photos }: PhotoCarouselProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const [index, setIndex] = useState(0)
   const [animTick, setAnimTick] = useState(0)
   const [failed, setFailed] = useState<Record<string, boolean>>({})
+  const [tapHintReady, setTapHintReady] = useState(false)
+  const [tapHintDismissed, setTapHintDismissed] = useState(false)
   const busy = useRef(false)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setTapHintReady(true), TAP_HINT_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const count = photos.length
   const photo = photos[index]
@@ -22,6 +32,7 @@ export function PhotoCarousel({ photos }: PhotoCarouselProps) {
   const reveal = useCallback(
     (next: number) => {
       if (busy.current || next === index || next < 0 || next >= count) return
+      setTapHintDismissed(true)
       busy.current = true
       setIndex(next)
       setAnimTick((value) => value + 1)
@@ -33,9 +44,12 @@ export function PhotoCarousel({ photos }: PhotoCarouselProps) {
   )
 
   const goNext = useCallback(() => {
+    setTapHintDismissed(true)
     if (count <= 1) return
     reveal((index + 1) % count)
   }, [count, index, reveal])
+
+  const showTapHint = tapHintReady && !tapHintDismissed
 
   const onFail = useCallback((photoId: string) => {
     setFailed((prev) => (prev[photoId] ? prev : { ...prev, [photoId]: true }))
@@ -56,6 +70,14 @@ export function PhotoCarousel({ photos }: PhotoCarouselProps) {
         <span key={`pulse-${animTick}`} className="photo-carousel__pulse" aria-hidden />
 
         <div key={`frame-${animTick}`} className="photo-carousel__frame">
+          {showTapHint ? (
+            <span
+              className={`photo-carousel__tap-hint${reducedMotion ? ' photo-carousel__tap-hint--still' : ''}`}
+              aria-hidden
+            >
+              👆
+            </span>
+          ) : null}
           {showImage ? (
             <>
               <img

@@ -89,7 +89,7 @@ export function PhotoGallery({
   const [lightboxPhoto, setLightboxPhoto] = useState<PhotoItem | null>(null)
   const [insetNotes, setInsetNotes] = useState<Record<string, InsetNote>>({})
   const phraseIndexRef = useRef(0)
-  const lightboxEnabled = layout === 'collage'
+  const lightboxEnabled = layout === 'collage' || layout === 'calm'
   const collageNotesEnabled =
     layout === 'collage' && Boolean(collageLoveNotes?.length)
 
@@ -175,19 +175,29 @@ export function PhotoGallery({
 
   if (!photos.length) return null
 
+  const showInLightbox = useCallback(
+    (src: string | undefined, alt: string) => {
+      if (!lightboxEnabled || !src) return
+      setLightboxPhoto({ type: 'photo', src, alt })
+    },
+    [lightboxEnabled],
+  )
+
   const renderCornerOverlay = (photo: PhotoItem, index: number) => {
     const overlay = photo.overlay
     if (!overlay?.src) return null
     const corner = overlay.corner ?? 'right'
     const baseTilt = corner === 'left' ? -8 : 7
     const stickerTilt = baseTilt + (index % 2 === 0 ? 2 : -2)
-    return (
-      <div
-        className={`photo-gallery__sticker photo-gallery__sticker--${corner}`}
-        style={{ '--sticker-tilt': `${stickerTilt}deg` } as CSSProperties}
-        aria-hidden
-      >
-        <span className="photo-gallery__sticker-tape" />
+    const overlayAlt = overlay.alt || 'Saudades'
+    const stickerClass = `photo-gallery__sticker photo-gallery__sticker--${corner}${
+      lightboxEnabled ? ' photo-gallery__sticker--open' : ''
+    }`
+    const stickerStyle = { '--sticker-tilt': `${stickerTilt}deg` } as CSSProperties
+
+    const stickerBody = (
+      <>
+        <span className="photo-gallery__sticker-tape" aria-hidden />
         <img
           className="photo-gallery__overlay"
           src={overlay.src}
@@ -196,6 +206,29 @@ export function PhotoGallery({
           decoding="async"
           draggable={false}
         />
+      </>
+    )
+
+    if (lightboxEnabled) {
+      return (
+        <button
+          type="button"
+          className={stickerClass}
+          style={stickerStyle}
+          aria-label={`Ver ${overlayAlt} em tela cheia`}
+          onClick={(event) => {
+            event.stopPropagation()
+            showInLightbox(overlay.src, overlayAlt)
+          }}
+        >
+          {stickerBody}
+        </button>
+      )
+    }
+
+    return (
+      <div className={stickerClass} style={stickerStyle} aria-hidden>
+        {stickerBody}
       </div>
     )
   }
@@ -215,8 +248,8 @@ export function PhotoGallery({
   }
 
   const openLightbox = (photo: PhotoItem, id: string) => {
-    if (!lightboxEnabled || !photo.src || failed[id]) return
-    setLightboxPhoto(photo)
+    if (failed[id]) return
+    showInLightbox(photo.src, photo.alt)
   }
 
   return (

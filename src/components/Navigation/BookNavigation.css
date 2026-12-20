@@ -14,6 +14,56 @@
   gap: 0;
 }
 
+.book-nav__forward-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.book-nav__forward-hint {
+  position: absolute;
+  left: 56%;
+  top: 78%;
+  z-index: 4;
+  font-size: 1.75rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -22%);
+  transform-origin: 50% 88%;
+  animation:
+    book-nav-forward-hint-in 0.45s ease forwards,
+    book-nav-forward-hint-tap 1.25s ease-in-out 0.45s infinite;
+  filter: drop-shadow(0 2px 4px rgba(107, 58, 66, 0.2));
+}
+
+.book-nav__forward-hint--still {
+  animation: book-nav-forward-hint-in 0.45s ease forwards;
+}
+
+@keyframes book-nav-forward-hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -22%) translate(4px, -10px) scale(0.9);
+  }
+  to {
+    opacity: 0.92;
+    transform: translate(-50%, -22%) translate(0, 0) scale(1);
+  }
+}
+
+@keyframes book-nav-forward-hint-tap {
+  0%,
+  100% {
+    transform: translate(-50%, -22%) translate(0, 0);
+  }
+  48% {
+    transform: translate(-50%, -22%) translate(3px, 6px);
+  }
+  58% {
+    transform: translate(-50%, -22%) translate(2px, 4px);
+  }
+}
+
 .book-nav__arrow,
 .book-nav__skip {
   flex-shrink: 0;
@@ -32,6 +82,28 @@
   height: var(--tap-min);
   border-radius: 50%;
   font-size: 1.45rem;
+}
+
+.book-nav__arrow--hint-pulse {
+  animation: book-nav-forward-btn-pulse 1.35s ease-in-out infinite;
+}
+
+.book-nav__arrow--idle-pulse {
+  animation: book-nav-forward-btn-pulse 1.35s ease-in-out 3;
+}
+
+@keyframes book-nav-forward-btn-pulse {
+  0%,
+  100% {
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+  }
+  50% {
+    background: rgba(232, 212, 208, 0.55);
+    box-shadow: 0 0 0 3px rgba(143, 90, 98, 0.14);
+    opacity: 1;
+  }
 }
 
 .book-nav__skip {
@@ -113,5 +185,17 @@
 
   .book-nav__page {
     font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-nav__forward-hint:not(.book-nav__forward-hint--still) {
+    animation: book-nav-forward-hint-in 0.45s ease forwards;
+  }
+
+  .book-nav__arrow--hint-pulse,
+  .book-nav__arrow--idle-pulse {
+    animation: none;
+    background: rgba(232, 212, 208, 0.4);
   }
 }

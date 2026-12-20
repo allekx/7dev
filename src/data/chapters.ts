@@ -193,17 +193,6 @@ export const chapterPages: ChapterPage[] = [
     photos: cap05AlbumPhotos,
   },
   {
-    id: 'c5-videos',
-    chapterIndex: 5,
-    chapterTitle: 'Tanta coisa que já vivemos...',
-    layout: 'collage',
-    paragraphs: [],
-    videos: [
-      mediaVideo('cap05-video-1', { label: 'Um vídeo nosso', compact: true }),
-      mediaVideo('cap05-video-2', { label: 'Outro instante', compact: true }),
-    ],
-  },
-  {
     id: 'c6-texto',
     chapterIndex: 6,
     chapterTitle: 'Mesmo com a rotina diferente...',

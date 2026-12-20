@@ -9,7 +9,6 @@ import { PixelHeart } from '../decor/PixelHeart'
 import { PixelHome } from '../decor/PixelHome'
 import { PixelRings } from '../decor/PixelRings'
 import { PixelTulip } from '../decor/PixelTulip'
-import { PageSwipeHint } from '../decor/PageSwipeHint'
 import { SpiderThread } from '../decor/SpiderThread'
 import { PhotoCarousel } from '../media/PhotoCarousel'
 import { PhotoGallery } from '../media/PhotoGallery'
@@ -80,7 +79,6 @@ export function BookPage({ page, onRestart, frozen = false }: BookPageProps) {
           {page.signature ? (
             <p className="book-page__signature">{page.signature}</p>
           ) : null}
-          {page.id === 'c1-texto' ? <PageSwipeHint /> : null}
           {page.id === 'c2-texto' ? <PixelTulip /> : null}
           {page.id === 'c3-texto' ? <PixelHeart /> : null}
           {page.id === 'c4-texto' ? <PixelRings /> : null}
