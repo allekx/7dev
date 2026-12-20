@@ -1,5 +1,5 @@
 import type { PhotoItem, PhotoSize, VideoItem } from '../types/book'
-import { mediaFiles, type MediaFileKey } from './media-manifest'
+import { mediaFiles, type MediaEntry, type MediaFileKey } from './media-manifest'
 
 export function mediaPhoto(
   key: MediaFileKey,
@@ -50,7 +50,7 @@ export function mediaVideo(
     posterKey?: MediaFileKey
   } = {},
 ): VideoItem {
-  const entry = mediaFiles[key]
+  const entry: MediaEntry = mediaFiles[key]
   if (entry.kind !== 'video') {
     throw new Error(`${key} não é um vídeo no manifesto`)
   }

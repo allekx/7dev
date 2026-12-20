@@ -12,6 +12,7 @@ import { PixelTulip } from '../decor/PixelTulip'
 import { SpiderThread } from '../decor/SpiderThread'
 import { PhotoCarousel } from '../media/PhotoCarousel'
 import { PhotoGallery } from '../media/PhotoGallery'
+import { SecretHeroVideo } from '../media/SecretHeroVideo'
 import { VideoSlot } from '../media/VideoSlot'
 import './BookPage.css'
 
@@ -92,13 +93,21 @@ export function BookPage({ page, onRestart, frozen = false }: BookPageProps) {
         <PhotoCarousel photos={page.photos} />
       ) : null}
       {page.photos?.length && page.layout !== 'carousel' ? (
-        <PhotoGallery
-          photos={page.photos}
-          layout={page.layout}
-          collageLoveNotes={
-            page.id === 'c5-album' ? cap05CollageLoveNotes : undefined
-          }
-        />
+        page.secretVideo && page.photos.length === 1 ? (
+          <SecretHeroVideo
+            photo={page.photos[0]}
+            video={page.secretVideo}
+            layout={page.layout}
+          />
+        ) : (
+          <PhotoGallery
+            photos={page.photos}
+            layout={page.layout}
+            collageLoveNotes={
+              page.id === 'c5-album' ? cap05CollageLoveNotes : undefined
+            }
+          />
+        )
       ) : null}
 
       {videos.length > 0 ? (

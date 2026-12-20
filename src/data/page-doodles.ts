@@ -29,7 +29,6 @@ const byPageId: Record<string, PageDoodle[]> = {
   'c3-memoria': [{ src: doodleAssets.tulips, corner: 'br', size: 'md', rotate: -5 }],
   'c4-texto': [{ src: doodleAssets.tulips, corner: 'tr', size: 'sm', rotate: 5 }],
   'c4-pedido': [{ src: doodleAssets.couple, corner: 'bl', size: 'md', rotate: -7 }],
-  'c4-video': [{ src: doodleAssets.kissPose, corner: 'tl', size: 'sm', rotate: -8 }],
   'c5-colagem': [{ src: doodleAssets.tulips, corner: 'tr', size: 'sm', rotate: 6 }],
   'c5-album': [{ src: doodleAssets.tulips, corner: 'bl', size: 'md', rotate: -3 }],
   'c6-texto': [{ src: doodleAssets.kissPose, corner: 'bl', size: 'sm', rotate: -6 }],

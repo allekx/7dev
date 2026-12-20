@@ -133,18 +133,6 @@ export const mediaFiles = {
     role: 'Foto das pinturas (galeria larga)',
     chapter: 4,
   },
-  'cap04-video-pedido': {
-    kind: 'video',
-    path: '/videos/capitulo-04-pedido.mp4',
-    role: 'Vídeo especial do pedido de namoro',
-    chapter: 4,
-  },
-  'cap04-video-poster': {
-    kind: 'image',
-    path: '/images/capitulo-04/video-pedido-poster.jpg',
-    role: 'Capa/poster do vídeo do pedido (opcional)',
-    chapter: 4,
-  },
   'cap04-slide-01': {
     kind: 'image',
     path: '/images/capitulo-04/01.jpeg',
@@ -1078,6 +1066,12 @@ export const mediaFiles = {
     kind: 'image',
     path: '/images/capitulo-08/principal.jpeg',
     role: 'Mãos dadas — fotografia principal da página final',
+    chapter: 8,
+  },
+  'cap08-video-surpresa': {
+    kind: 'video',
+    path: '/videos/capitulo-08-surpresa.mp4',
+    role: 'Vídeo secreto (senha) na foto principal da página final',
     chapter: 8,
   },
 } as const satisfies Record<string, MediaEntry>

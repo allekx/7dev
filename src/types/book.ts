@@ -52,6 +52,8 @@ export interface ChapterPage {
   photos?: PhotoItem[]
   videos?: VideoItem[]
   video?: VideoItem
+  /** Vídeo atrás da foto principal — exige senha (cap. final) */
+  secretVideo?: VideoItem
   signature?: string
   showRestart?: boolean
   showSurprise?: boolean

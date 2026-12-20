@@ -165,17 +165,6 @@ export const chapterPages: ChapterPage[] = [
     ],
   },
   {
-    id: 'c4-video',
-    chapterIndex: 4,
-    chapterTitle: 'E então começamos a namorar',
-    layout: 'proposal',
-    paragraphs: [],
-    video: mediaVideo('cap04-video-pedido', {
-      label: 'Vídeo do pedido',
-      posterKey: 'cap04-video-poster',
-    }),
-  },
-  {
     id: 'c5-colagem',
     chapterIndex: 5,
     chapterTitle: 'Tanta coisa que já vivemos...',
@@ -278,6 +267,9 @@ export const chapterPages: ChapterPage[] = [
         size: 'hero',
       }),
     ],
+    secretVideo: mediaVideo('cap08-video-surpresa', {
+      posterKey: 'cap08-principal',
+    }),
     showSurprise: true,
     showRestart: true,
   },
